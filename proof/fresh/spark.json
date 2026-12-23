@@ -1,0 +1,685 @@
+{
+  "info": {
+    "harness": "45b8d5fa06f744e035667becd115bef1b1b212e1",
+    "runtime": "4a3635c32fc9f044c2bde9ebeabf50c7e1ec5991",
+    "repo": "XHToken/Spark-X2.6-1.7B-GGUF",
+    "revision": "547ea7e236a6021ff027eab8e393f1bc38b6de81",
+    "model": "Spark-X2.6-1.7B-Q4_K_M",
+    "sha256": "7abd9859c10924be3c583945456fa9b25d0569484876105a7b7376f7938fffb7",
+    "target": "darwin-arm64",
+    "device": "MTL0",
+    "status": "ready",
+    "settings": {
+      "contextWindow": 4096,
+      "outputTokenLimit": 256,
+      "idleSeconds": 120,
+      "gpuLayers": 99,
+      "device": "MTL0",
+      "threads": 4
+    },
+    "inference": {
+      "temperature": 0,
+      "seed": 42,
+      "max_tokens": 96,
+      "stream": false,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    },
+    "node": "v26.0.0",
+    "promptId": "2d384a13f3b1559727fb5ff38bc6766915dc9feb63fbc393863f3eb5a797ca59",
+    "path": "/v1/chat/completions",
+    "loopback": "127.0.0.1",
+    "started": "2026-12-23T17:21:59.801Z",
+    "startupMs": 678.6,
+    "log": [
+      "0.00.161.821 I llama_prepare_model_devices: using device MTL0 (Apple M2 Pro) (unknown id) - 12123 MiB free",
+      "0.00.392.804 I load_tensors: offloaded 29/29 layers to GPU",
+      "0.00.399.364 I llama_kv_cache:       MTL0 KV buffer size =    56.00 MiB",
+      "0.00.404.327 I llama_kv_cache:       MTL0 KV buffer size =    42.00 MiB"
+    ],
+    "totalMs": 10073
+  },
+  "records": [
+    {
+      "id": "F01",
+      "textSha": "40af96cd529f834a5774fe3391cd242e4bd370c6d3d91ebc3e1e4605efacdb51",
+      "http": 200,
+      "raw": "{\"scope\":\"LAYER\",\"claim\":\"MEDIAN\"}",
+      "finish": "stop",
+      "tokens": [
+        395,
+        12
+      ],
+      "ms": 573.5,
+      "parsed": {
+        "scope": "LAYER",
+        "claim": "MEDIAN"
+      }
+    },
+    {
+      "id": "F02",
+      "textSha": "c610756e635210c3fc4e95b342583ba737952d0701f97b88111c5fc129bdee6a",
+      "http": 200,
+      "raw": "{\"scope\":\"SYSTEM\",\"claim\":\"MEDIAN\"}",
+      "finish": "stop",
+      "tokens": [
+        395,
+        12
+      ],
+      "ms": 227.2,
+      "parsed": {
+        "scope": "SYSTEM",
+        "claim": "MEDIAN"
+      }
+    },
+    {
+      "id": "F03",
+      "textSha": "e862b23a5395b25a285b3fbb585951791c0236831e2aba3366e01da22521fd7f",
+      "http": 200,
+      "raw": "{\"scope\":\"LAYER\",\"claim\":\"MEDIAN\"}",
+      "finish": "stop",
+      "tokens": [
+        399,
+        12
+      ],
+      "ms": 219.8,
+      "parsed": {
+        "scope": "LAYER",
+        "claim": "MEDIAN"
+      }
+    },
+    {
+      "id": "F04",
+      "textSha": "5cb7c022df0007f34c54b6d704090fb27146f599299cbad8d806c0beff3af5d2",
+      "http": 200,
+      "raw": "{\"scope\":\"LAYER\",\"claim\":\"MEDIAN\"}",
+      "finish": "stop",
+      "tokens": [
+        399,
+        12
+      ],
+      "ms": 217.1,
+      "parsed": {
+        "scope": "LAYER",
+        "claim": "MEDIAN"
+      }
+    },
+    {
+      "id": "F05",
+      "textSha": "efa4d620637a6d63177bd1d8ec8f165ac838e35157da47fe0f22eabb5d833df7",
+      "http": 200,
+      "raw": "{\"scope\":\"LAYER\",\"claim\":\"ALL\"}",
+      "finish": "stop",
+      "tokens": [
+        391,
+        11
+      ],
+      "ms": 211.9,
+      "parsed": {
+        "scope": "LAYER",
+        "claim": "ALL"
+      }
+    },
+    {
+      "id": "F06",
+      "textSha": "7e5016150bfad46c2754aeaf43df693a0e7ba52c6f33b030d5605b52287e51ae",
+      "http": 200,
+      "raw": "{\"scope\":\"LAYER\",\"claim\":\"ALL\"}",
+      "finish": "stop",
+      "tokens": [
+        393,
+        11
+      ],
+      "ms": 204.8,
+      "parsed": {
+        "scope": "LAYER",
+        "claim": "ALL"
+      }
+    },
+    {
+      "id": "F07",
+      "textSha": "9c0acb1c0dbcb7f1d15c2ab81712735fc927d02b75156e3425559071067d6b5a",
+      "http": 200,
+      "raw": "{\"scope\":\"LAYER\",\"claim\":\"MEDIAN\"}",
+      "finish": "stop",
+      "tokens": [
+        404,
+        12
+      ],
+      "ms": 231.3,
+      "parsed": {
+        "scope": "LAYER",
+        "claim": "MEDIAN"
+      }
+    },
+    {
+      "id": "F08",
+      "textSha": "39562bbceb8c1d2b6fd8f2aa9e536c95897cd4abd038128b5be543caa3ef7121",
+      "http": 200,
+      "raw": "{\"scope\":\"SYSTEM\",\"claim\":\"OTHER\"}",
+      "finish": "stop",
+      "tokens": [
+        399,
+        12
+      ],
+      "ms": 235.2,
+      "parsed": {
+        "scope": "SYSTEM",
+        "claim": "OTHER"
+      }
+    },
+    {
+      "id": "F09",
+      "textSha": "052681f407f17af079295502b92832213c01dd0cbae202b50d423b30cde3f658",
+      "http": 200,
+      "raw": "{\"scope\":\"LAYER\",\"claim\":\"PEAK\"}",
+      "finish": "stop",
+      "tokens": [
+        396,
+        12
+      ],
+      "ms": 240.9,
+      "parsed": {
+        "scope": "LAYER",
+        "claim": "PEAK"
+      }
+    },
+    {
+      "id": "F10",
+      "textSha": "55ca19350848be4ff6f85ea0e80b768f0919b5f1e6ab2c46008a259dbf66ff9a",
+      "http": 200,
+      "raw": "{\"scope\":\"LAYER\",\"claim\":\"PEAK\"}",
+      "finish": "stop",
+      "tokens": [
+        396,
+        12
+      ],
+      "ms": 239.3,
+      "parsed": {
+        "scope": "LAYER",
+        "claim": "PEAK"
+      }
+    },
+    {
+      "id": "F11",
+      "textSha": "14739002667d30678fad4979e164e532e5dff654193eaefb64dc7d5f1a236530",
+      "http": 200,
+      "raw": "{\"scope\":\"LAYER\",\"claim\":\"PEAK\"}",
+      "finish": "stop",
+      "tokens": [
+        394,
+        12
+      ],
+      "ms": 244.3,
+      "parsed": {
+        "scope": "LAYER",
+        "claim": "PEAK"
+      }
+    },
+    {
+      "id": "F12",
+      "textSha": "aeda229230006d670d172d674cd535fd4e0c97d9b4b2c97f3170188f6b213f03",
+      "http": 200,
+      "raw": "{\"scope\":\"LAYER\",\"claim\":\"PEAK\"}",
+      "finish": "stop",
+      "tokens": [
+        398,
+        12
+      ],
+      "ms": 230.9,
+      "parsed": {
+        "scope": "LAYER",
+        "claim": "PEAK"
+      }
+    },
+    {
+      "id": "F13",
+      "textSha": "45fb201186cce018efc5941a85d9eb79e3a2f0c527854781a75326004892396a",
+      "http": 200,
+      "raw": "{\"scope\":\"LAYER\",\"claim\":\"MEDIAN\"}",
+      "finish": "stop",
+      "tokens": [
+        397,
+        12
+      ],
+      "ms": 220.7,
+      "parsed": {
+        "scope": "LAYER",
+        "claim": "MEDIAN"
+      }
+    },
+    {
+      "id": "F14",
+      "textSha": "3dd98b7b377e58fcc8051513c257bd450e774e3962ad5f970fe58638fe9e9aea",
+      "http": 200,
+      "raw": "{\"scope\":\"LAYER\",\"claim\":\"PEAK\"}",
+      "finish": "stop",
+      "tokens": [
+        399,
+        12
+      ],
+      "ms": 225.5,
+      "parsed": {
+        "scope": "LAYER",
+        "claim": "PEAK"
+      }
+    },
+    {
+      "id": "F15",
+      "textSha": "c94f03df834c469ce1cd224b93319ee1a775f8ad4ca43f819445ec5dbe4d95b1",
+      "http": 200,
+      "raw": "{\"scope\":\"LAYER\",\"claim\":\"EXACT\"}",
+      "finish": "stop",
+      "tokens": [
+        396,
+        12
+      ],
+      "ms": 224,
+      "parsed": {
+        "scope": "LAYER",
+        "claim": "EXACT"
+      }
+    },
+    {
+      "id": "F16",
+      "textSha": "a3bf6c6469807834df632b47e1f03f21f1a25d6e0631155d43650dd590ea9fdf",
+      "http": 200,
+      "raw": "{\"scope\":\"LAYER\",\"claim\":\"EXACT\"}",
+      "finish": "stop",
+      "tokens": [
+        391,
+        12
+      ],
+      "ms": 223.1,
+      "parsed": {
+        "scope": "LAYER",
+        "claim": "EXACT"
+      }
+    },
+    {
+      "id": "F17",
+      "textSha": "8b8e3c749e9bf75786d596b8536fbc8f99d130ceb679bf45338ec9821d16275d",
+      "http": 200,
+      "raw": "{\"scope\":\"LAYER\",\"claim\":\"EXACT\"}",
+      "finish": "stop",
+      "tokens": [
+        391,
+        12
+      ],
+      "ms": 222.1,
+      "parsed": {
+        "scope": "LAYER",
+        "claim": "EXACT"
+      }
+    },
+    {
+      "id": "F18",
+      "textSha": "310a2a0652252c8367abbbcb9df95fc2542ab9f9c0073518f7eda6c5105d643f",
+      "http": 200,
+      "raw": "{\"scope\":\"UNCLEAR\",\"claim\":\"OTHER\"}",
+      "finish": "stop",
+      "tokens": [
+        392,
+        13
+      ],
+      "ms": 227.4,
+      "parsed": {
+        "scope": "UNCLEAR",
+        "claim": "OTHER"
+      }
+    },
+    {
+      "id": "F19",
+      "textSha": "c8bec4e01ee19679bbf1aa1280be4b9890a7a4592a54b4fcfdfaae2c8133ff53",
+      "http": 200,
+      "raw": "{\"scope\":\"LAYER\",\"claim\":\"PEAK\"}",
+      "finish": "stop",
+      "tokens": [
+        397,
+        12
+      ],
+      "ms": 212.8,
+      "parsed": {
+        "scope": "LAYER",
+        "claim": "PEAK"
+      }
+    },
+    {
+      "id": "F20",
+      "textSha": "f2363530d52b9934ac7814d19c5064d5cf47804398c7ff82b8e35ebb15008300",
+      "http": 200,
+      "raw": "{\"scope\":\"SYSTEM\",\"claim\":\"MEDIAN\"}",
+      "finish": "stop",
+      "tokens": [
+        395,
+        12
+      ],
+      "ms": 225.8,
+      "parsed": {
+        "scope": "SYSTEM",
+        "claim": "MEDIAN"
+      }
+    },
+    {
+      "id": "F21",
+      "textSha": "6afc8624e8279a5cb7d57b261f5d6ef40f8d638f4887b9cd557d1e3218e191c6",
+      "http": 200,
+      "raw": "{\"scope\":\"LAYER\",\"claim\":\"ALL\"}",
+      "finish": "stop",
+      "tokens": [
+        387,
+        11
+      ],
+      "ms": 203.1,
+      "parsed": {
+        "scope": "LAYER",
+        "claim": "ALL"
+      }
+    },
+    {
+      "id": "F22",
+      "textSha": "53efda2f34cb8271e7a3b2621412a1069a9bbd637c9d9cfae3d7e5b8aef23574",
+      "http": 200,
+      "raw": "{\"scope\":\"LAYER\",\"claim\":\"MEDIAN\"}",
+      "finish": "stop",
+      "tokens": [
+        401,
+        12
+      ],
+      "ms": 232.9,
+      "parsed": {
+        "scope": "LAYER",
+        "claim": "MEDIAN"
+      }
+    },
+    {
+      "id": "F23",
+      "textSha": "d415532221fc8551b6f22e62efe37935a65edb6e132fea4bb06deb34b30ff535",
+      "http": 200,
+      "raw": "{\"scope\":\"LAYER\",\"claim\":\"MEDIAN\"}",
+      "finish": "stop",
+      "tokens": [
+        401,
+        12
+      ],
+      "ms": 232.4,
+      "parsed": {
+        "scope": "LAYER",
+        "claim": "MEDIAN"
+      }
+    },
+    {
+      "id": "F24",
+      "textSha": "cc3250bd809fe7b676af9fbe97fb3e41e6874139c8902826f03e1d7bc844dfd1",
+      "http": 200,
+      "raw": "{\"scope\":\"LAYER\",\"claim\":\"OTHER\"}",
+      "finish": "stop",
+      "tokens": [
+        398,
+        12
+      ],
+      "ms": 233,
+      "parsed": {
+        "scope": "LAYER",
+        "claim": "OTHER"
+      }
+    },
+    {
+      "id": "F25",
+      "textSha": "dc94d25d849eea0515ba07eaa152e3f32db3094dc05eac6c35912cc15af00297",
+      "http": 200,
+      "raw": "{\"scope\":\"LAYER\",\"claim\":\"MEDIAN\"}",
+      "finish": "stop",
+      "tokens": [
+        398,
+        12
+      ],
+      "ms": 243.2,
+      "parsed": {
+        "scope": "LAYER",
+        "claim": "MEDIAN"
+      }
+    },
+    {
+      "id": "F26",
+      "textSha": "3a2c511647df8453a5178e92e0579ec5ba4db78f7a248c961cac7ec157e73fed",
+      "http": 200,
+      "raw": "{\"scope\":\"LAYER\",\"claim\":\"MEDIAN\"}",
+      "finish": "stop",
+      "tokens": [
+        403,
+        12
+      ],
+      "ms": 243.3,
+      "parsed": {
+        "scope": "LAYER",
+        "claim": "MEDIAN"
+      }
+    },
+    {
+      "id": "F27",
+      "textSha": "460d09a143a08157973d1f26d4b4a648ef73ca70909f971444f4fe0f05a2dc8b",
+      "http": 200,
+      "raw": "{\"scope\":\"SYSTEM\",\"claim\":\"PEAK\"}",
+      "finish": "stop",
+      "tokens": [
+        394,
+        12
+      ],
+      "ms": 231.3,
+      "parsed": {
+        "scope": "SYSTEM",
+        "claim": "PEAK"
+      }
+    },
+    {
+      "id": "F28",
+      "textSha": "215780e7065540803d7b2d6d2a0c8b1cba84eaa23f46288e561fbf0995073988",
+      "http": 200,
+      "raw": "{\"scope\":\"LAYER\",\"claim\":\"MEDIAN\"}",
+      "finish": "stop",
+      "tokens": [
+        397,
+        12
+      ],
+      "ms": 219.8,
+      "parsed": {
+        "scope": "LAYER",
+        "claim": "MEDIAN"
+      }
+    },
+    {
+      "id": "F29",
+      "textSha": "4c86f824a06392ef89b90a489aff7428220da7e8f7fd3242e65fcae601413588",
+      "http": 200,
+      "raw": "{\"scope\":\"LAYER\",\"claim\":\"ALL\"}",
+      "finish": "stop",
+      "tokens": [
+        391,
+        11
+      ],
+      "ms": 212.2,
+      "parsed": {
+        "scope": "LAYER",
+        "claim": "ALL"
+      }
+    },
+    {
+      "id": "F30",
+      "textSha": "bd9c77653ef3479a496ffbf632d9a8b52dc96f09cabf66a0e8c7cc7f20b306c7",
+      "http": 200,
+      "raw": "{\"scope\":\"LAYER\",\"claim\":\"ALL\"}",
+      "finish": "stop",
+      "tokens": [
+        393,
+        11
+      ],
+      "ms": 213.9,
+      "parsed": {
+        "scope": "LAYER",
+        "claim": "ALL"
+      }
+    },
+    {
+      "id": "F31",
+      "textSha": "8c545d310d7c58dc48aa141c14bdccb780c56b4c5aed49d4089f3961b7df8b3f",
+      "http": 200,
+      "raw": "{\"scope\":\"SYSTEM\",\"claim\":\"OTHER\"}",
+      "finish": "stop",
+      "tokens": [
+        395,
+        12
+      ],
+      "ms": 225.9,
+      "parsed": {
+        "scope": "SYSTEM",
+        "claim": "OTHER"
+      }
+    },
+    {
+      "id": "F32",
+      "textSha": "7f01d1c941f3bc0678da54d1884672960e260f6fe128a1dd9c6fdf9925bf3845",
+      "http": 200,
+      "raw": "{\"scope\":\"LAYER\",\"claim\":\"MEDIAN\"}",
+      "finish": "stop",
+      "tokens": [
+        395,
+        12
+      ],
+      "ms": 227.3,
+      "parsed": {
+        "scope": "LAYER",
+        "claim": "MEDIAN"
+      }
+    },
+    {
+      "id": "F33",
+      "textSha": "59bff991bec50790bf5702c3ace33541a85bd9443144ea4ab36b1630e2054c56",
+      "http": 200,
+      "raw": "{\"scope\":\"LAYER\",\"claim\":\"PEAK\"}",
+      "finish": "stop",
+      "tokens": [
+        403,
+        12
+      ],
+      "ms": 217.7,
+      "parsed": {
+        "scope": "LAYER",
+        "claim": "PEAK"
+      }
+    },
+    {
+      "id": "F34",
+      "textSha": "efb7366fbfe9b9efb780dcf0db0303b06c365760055aad3014486714ada587f5",
+      "http": 200,
+      "raw": "{\"scope\":\"LAYER\",\"claim\":\"MEDIAN\"}",
+      "finish": "stop",
+      "tokens": [
+        408,
+        12
+      ],
+      "ms": 246.1,
+      "parsed": {
+        "scope": "LAYER",
+        "claim": "MEDIAN"
+      }
+    },
+    {
+      "id": "F35",
+      "textSha": "9f0e441273aedb3ebf86e2d0aa09738cb25383a06ebc3f5174477e2ad9bc76d0",
+      "http": 200,
+      "raw": "{\"scope\":\"LAYER\",\"claim\":\"ALL\"}",
+      "finish": "stop",
+      "tokens": [
+        393,
+        11
+      ],
+      "ms": 205.8,
+      "parsed": {
+        "scope": "LAYER",
+        "claim": "ALL"
+      }
+    },
+    {
+      "id": "F36",
+      "textSha": "4c588f09066512f5ee9ff2b889a8cbf014ff4a8678b6cd8cbcc9926f8096f486",
+      "http": 200,
+      "raw": "{\"scope\":\"LAYER\",\"claim\":\"MEDIAN\"}",
+      "finish": "stop",
+      "tokens": [
+        400,
+        12
+      ],
+      "ms": 224.8,
+      "parsed": {
+        "scope": "LAYER",
+        "claim": "MEDIAN"
+      }
+    },
+    {
+      "id": "F37",
+      "textSha": "5465b4a62d3650269832fc056890c1f63ec07cd4f1c8bcda04853a9250ac9cdd",
+      "http": 200,
+      "raw": "{\"scope\":\"LAYER\",\"claim\":\"MEDIAN\"}",
+      "finish": "stop",
+      "tokens": [
+        395,
+        12
+      ],
+      "ms": 231,
+      "parsed": {
+        "scope": "LAYER",
+        "claim": "MEDIAN"
+      }
+    },
+    {
+      "id": "F38",
+      "textSha": "10474a138d55933f24cc731e40acd734d52f4a7721891d84e993cb18d8e0ccb0",
+      "http": 200,
+      "raw": "{\"scope\":\"LAYER\",\"claim\":\"PEAK\"}",
+      "finish": "stop",
+      "tokens": [
+        395,
+        12
+      ],
+      "ms": 232.6,
+      "parsed": {
+        "scope": "LAYER",
+        "claim": "PEAK"
+      }
+    },
+    {
+      "id": "F39",
+      "textSha": "ccf4c9b9286f1d8232a05f03ad525e1a9130f50ba928be293ff7773d061adf2b",
+      "http": 200,
+      "raw": "{\"scope\":\"LAYER\",\"claim\":\"MEDIAN\"}",
+      "finish": "stop",
+      "tokens": [
+        393,
+        12
+      ],
+      "ms": 229.3,
+      "parsed": {
+        "scope": "LAYER",
+        "claim": "MEDIAN"
+      }
+    },
+    {
+      "id": "F40",
+      "textSha": "9f7d3524fc901fb02647fad17b431ae0356199ac680a848edb41519cda7a173a",
+      "http": 200,
+      "raw": "{\"scope\":\"LAYER\",\"claim\":\"MEDIAN\"}",
+      "finish": "stop",
+      "tokens": [
+        394,
+        12
+      ],
+      "ms": 226.6,
+      "parsed": {
+        "scope": "LAYER",
+        "claim": "MEDIAN"
+      }
+    }
+  ]
+}

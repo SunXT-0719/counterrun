@@ -1,0 +1,17 @@
+{
+  "checks": {
+    "rows": 40,
+    "shapes": 6,
+    "pairs": 144,
+    "observations": 288,
+    "nonWins": 23,
+    "csv": "verified",
+    "quantities": "verified"
+  },
+  "faults": {
+    "empty": "blank.csv is empty.",
+    "changed": "The input or execution contract changed while awaiting approval. Review the operation again.",
+    "passesTextCheck": true,
+    "edited": "Digest mismatch for review.csv"
+  }
+}
