@@ -1,0 +1,618 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme" content="light">
+<title>Counterrun · 配对计时</title>
+<style>*{box-sizing:border-box}
+:root{--ink:#153332;--strong:#0d3734;--mid:#536d69;--jade:#00685d;--aqua:#20a389;--clay:#ad421e;--coral:#df734e;--paper:#f5f6f1;--line:#d6e0d9;--tint:#e7f2ec;--mono:ui-monospace,"SFMono-Regular",Consolas,monospace}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.53 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+button,input,textarea,select{font:inherit;color:inherit}
+button,.button{border:1px solid var(--line);border-radius:8px;padding:9px 14px;background:white;cursor:pointer;line-height:1.35;font-size:14px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:38px;transition:background .1s}
+button:hover,.button:hover{background:#edf4ee}
+button:disabled{opacity:.42;cursor:default}
+.primary,.primary:hover{color:white;background:var(--jade);border-color:var(--jade)}
+.primary:hover{background:#03544c}
+.plain{background:none;border-color:transparent;padding-inline:8px;color:var(--jade)}
+small,.small{font-size:13px;line-height:1.55}
+strong{font-weight:680}
+button:focus-visible,input:focus-visible,a:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #3773b8;outline-offset:3px}
+a{color:var(--jade);text-underline-offset:3px}
+.mono,code,pre,.eyebrow,.axis,.stat b,.readout,.index,textarea{font-family:var(--mono)}
+code,pre{font-size:13px;overflow-wrap:anywhere;white-space:pre-wrap}
+p,h1,h2,h3,ul,pre{margin:0}
+h1{font-size:clamp(28px,3vw,42px);line-height:1.25;font-weight:675;letter-spacing:-.04em;text-wrap:pretty}
+h2{font-size:20px;letter-spacing:-.022em;line-height:1.3;font-weight:660}
+h3{font-size:16px;font-weight:650}
+.eyebrow{font-size:11.5px;line-height:1.5;letter-spacing:.055em;font-weight:650;text-transform:uppercase}
+.muted,.axis,.index,.eyebrow{color:var(--mid)}
+.good,.win{color:var(--jade)}.bad,.loss{color:var(--clay)}
+.flex,.spread,.brand,.headbar,.row,.keys{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.spread,.headbar{justify-content:space-between}
+#head{background:#fff;border-bottom:1px solid var(--line)}
+.headbar,main,footer{max-width:1280px;margin:auto;padding-inline:36px}
+.headbar{min-height:69px;padding-block:12px}
+.brand{font-size:19px;letter-spacing:-.04em;font-weight:710}
+.brand svg{display:block;width:32px;height:32px}
+.brand small{letter-spacing:0;border-left:1px solid var(--line);padding-left:12px;color:var(--mid);font-weight:510}
+main{padding-block:29px 18px;display:grid;gap:20px}
+footer{padding-block:10px 32px;display:flex;align-items:baseline;gap:12px;justify-content:space-between;flex-wrap:wrap}
+.stack,.hero,.editor{display:grid;align-content:start;gap:14px;min-width:0}
+.hero{gap:9px;padding-block:2px 6px}
+.hero .eyebrow{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.dot{width:7px;height:7px;background:var(--aqua);border-radius:50%}
+.card{background:white;border:1px solid var(--line);border-radius:16px;min-width:0;padding:23px}
+.metrics{border-radius:15px;background:var(--strong);color:white;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding-block:19px}
+.stat{padding:0 25px;align-content:start}
+.stat+.stat{border-left:1px solid #42625e}
+.stat small{color:#c6dfd6;font-weight:520;display:block}
+.stat b{display:block;font-weight:550;letter-spacing:-.05em;line-height:1.3;font-size:clamp(21px,2.4vw,32px);overflow-wrap:anywhere}
+.stat b i{font:500 14px var(--mono);letter-spacing:-.01em;color:#d0e7e0}
+.stat b.up{color:#ffb392}.stat b.down{color:#84eed5}
+.layout{display:grid;grid-template-columns:minmax(0,1.94fr) minmax(295px,1fr);gap:18px;align-items:stretch}
+.chart{display:flex;flex-direction:column;justify-content:space-between;gap:14px}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.legend i{height:9px;width:9px;border-radius:3px;background:var(--c)}
+.segment{background:var(--paper);display:inline-flex;align-items:center;border-radius:9px;padding:3px;gap:2px}
+.segment button{min-height:30px;font-size:12px;padding:6px 10px;background:transparent;border:1px solid transparent;color:var(--mid)}
+.segment .on{background:white;border-color:#dbe4de;color:var(--jade);box-shadow:0 1px 3px #1533320d;border-radius:7px}
+.plot{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;margin-top:3px}
+.scale{height:182px;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-end;line-height:1.15;font-size:11px;letter-spacing:-.03em}
+.bars{position:relative;display:flex;align-items:stretch;height:182px;isolation:isolate}
+.bars::before{content:"";position:absolute;inset:6px 0;border-top:1px dashed var(--line);border-bottom:1px dashed var(--line);z-index:-1;background:linear-gradient(to bottom,transparent calc(50% - .5px),#849b92 calc(50% - .5px),#849b92 calc(50% + .5px),transparent calc(50% + .5px))}
+.bar{flex:1;min-width:0;border:0;padding:0;position:relative;background:transparent;border-radius:4px;display:block}
+.bar:hover,.bar[aria-pressed=true]{background:#08463b0d}
+.bar i{position:absolute;left:50%;transform:translateX(-50%);width:69%;max-width:34px;background:var(--aqua);border-radius:0 0 3px 3px;top:50%}
+.bar.loss i{background:var(--coral);top:auto;bottom:50%;border-radius:3px 3px 0 0}
+.bar.tie i{background:#788b85;top:calc(50% - 1px)}
+.bar[aria-pressed=true] i{background:currentColor}
+.bar[aria-pressed=true]::after{content:"";position:absolute;left:50%;bottom:-6px;background:var(--ink);width:5px;height:5px;transform:translateX(-50%);border-radius:50%}
+.bar:focus-visible{outline-offset:1px;z-index:3}
+.readout{display:grid;gap:6px;border-radius:10px;padding:13px 15px;background:var(--paper);font-size:14px}
+.readout small{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif}
+.readout strong{overflow-wrap:anywhere}
+.keys{gap:7px}
+.keys button{font-size:16px;padding:5px 9px;min-height:30px}
+#sample{scroll-margin:20px}
+.right{gap:18px}
+.line{height:1px;background:var(--line)}
+.meter{height:8px;display:flex;overflow:hidden;border-radius:4px;background:var(--paper);margin:7px 0}
+.meter span{height:100%}
+.orderrow{display:grid;gap:1px}
+.smallcall{border-radius:9px;padding:12px 14px;background:#eff5f0;color:#31514b;font-size:14px;line-height:1.65}
+.note{padding-left:13px;border-left:3px solid var(--coral);font-size:14px}
+section{min-width:0}
+details summary{cursor:pointer;list-style:none;padding-block:12px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+details summary::-webkit-details-marker{display:none}
+summary::after{content:'+';color:var(--mid);font:19px var(--mono)}
+details[open] summary::after{content:'−'}
+.claim{border-top:1px solid var(--line)}
+.claim summary .label{display:grid;grid-template-columns:42px minmax(0,1fr) 100px;align-items:center;gap:10px;width:100%;font-size:15px;overflow-wrap:anywhere}
+.index{font-size:12px}
+.status{justify-self:end;align-self:start;display:inline-flex;padding:4px 9px;border-radius:7px;background:#f0f3f0;color:#4f625c;font-size:12px;font-weight:650}
+.status.CONFLICT{background:#fcece2;color:#933616}.status.MATCH{background:var(--tint);color:var(--jade)}
+.evidence{margin:0 0 16px 51px;display:grid;gap:10px;min-width:0;justify-items:start}
+.evidence code{background:var(--paper);border-radius:6px;padding:6px 9px}
+.trace{display:grid;gap:7px;padding:0 0 15px;max-width:100%;font-size:13px}
+.trace code{background:var(--paper);border-radius:8px;padding:12px}
+.filter{border:1px solid var(--line);border-radius:7px;padding:8px 10px;background:white;font-size:14px}
+.terms{display:flex;align-items:start;gap:10px}
+input[type=checkbox]{accent-color:var(--jade);margin-top:4px;width:16px;height:16px;flex:none}
+textarea{width:100%;font-size:14px;line-height:1.6;border:1px solid #c0d0c8;border-radius:9px;padding:13px 14px;resize:vertical;min-height:135px;background:#fcfcfa;tab-size:5}
+.error{font-size:14px;color:var(--clay);font-weight:590}
+.error:empty{display:none}
+.example{background:var(--paper);border-radius:8px;padding:14px}
+.hidden{display:none}
+@media(max-width:920px){.headbar,main,footer{padding-inline:22px}.layout{grid-template-columns:1fr}.right{gap:14px}.stat{padding-inline:18px}.card{padding:20px}.metrics{padding-block:16px}}
+@media(max-width:620px){
+ .headbar,main,footer{padding-inline:14px}.headbar{min-height:60px}.headbar .button,.headbar button{font-size:13px;padding:8px 10px;min-height:34px}.headbar .flex{gap:6px}
+ .brand{gap:6px;font-size:17px}.brand small{display:none}.brand svg{width:27px;height:27px}
+ .card{padding:16px;border-radius:13px}.layout,main{gap:14px}main{padding-top:18px}
+ .hero p{font-size:14px}.hero h1{font-size:27px}.hero .eyebrow{font-size:11px}.eyebrow{letter-spacing:0}
+ .metrics{grid-template-columns:1fr 1fr;padding-block:12px;row-gap:12px}
+ .stat{padding-inline:14px}.stat b{font-size:clamp(16px,4.7vw,21px);letter-spacing:-.03em}.stat b i{font-size:12px}
+ .stat:nth-child(3){border:0;border-top:1px solid #42625e;grid-column:span 2;padding-top:11px;display:flex;align-items:center;justify-content:space-between;gap:5px;flex-wrap:wrap}
+ .claim summary .label{grid-template-columns:auto 1fr;gap:4px 9px;font-size:14px}.claim .body{grid-column:1/-1;grid-row:2}.status{justify-self:start}
+ .evidence{margin-left:0}.readout{padding:12px;font-size:13px}.legend{gap:11px}.scale{font-size:10px}
+ .plot{gap:6px}h2{font-size:18px}.bar i{width:75%}.card .spread{gap:8px}
+ .segment button{padding:5px 8px}.flex{gap:8px}.keys{gap:5px}.keys button{min-height:37px}.button,button{padding:8px 11px;font-size:13px}
+ textarea{font-size:16px}.small,small{font-size:12.5px}
+}
+@media(max-width:395px){.stat b i{display:block}.stat:nth-child(3) b i{display:inline}.stat{padding-inline:11px}.brand{font-size:15px}.headbar .flex{gap:2px}.headbar button{padding-inline:8px}.card{padding:13px}.hero h1{font-size:25px}}
+@media print{body{background:white}header button,button,.keys,.segment,.filter,footer,#compose{display:none!important}.card,.metrics,.plot,details{break-inside:avoid}.metrics,.bar i,.meter,.status{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+<body>
+<header id="head"></header>
+<main id="app"></main>
+<footer id="foot"></footer>
+<script id="proof" type="application/json">{"isExample":true,"source":{"version":1,"scope":"layer","csv":"pair,first,a_ms,b_ms\ns756-r00,A,1.790625,1.109250\ns756-r01,A,1.717958,1.731625\ns756-r02,B,1.461833,1.479750\ns756-r03,B,1.339209,1.109334\ns756-r04,A,1.298208,1.900750\ns756-r05,A,2.135125,1.701750\ns756-r06,B,0.955375,1.029750\ns756-r07,B,1.152416,1.159667\ns756-r08,A,1.500375,1.647375\ns756-r09,A,1.129250,1.223792\ns756-r10,B,1.278667,0.913667\ns756-r11,B,0.939834,1.310750\ns757-r00,A,1.921917,1.712292\ns757-r01,B,1.884042,1.941667\ns757-r02,B,1.382875,1.106708\ns757-r03,A,1.669083,2.097917\ns757-r04,A,1.006917,1.105917\ns757-r05,B,0.881625,1.219334\ns757-r06,B,0.795875,0.786000\ns757-r07,A,1.002042,0.756959\ns757-r08,A,0.412708,0.689708\ns757-r09,B,1.132042,1.516125\ns757-r10,B,1.699125,1.034500\ns757-r11,A,0.945708,1.101292\n","claims":["The isolated attention layer was faster in every measured pair.","这个算子的耗时中位数降了 7.68%。","The kernel's median time fell from 1.2884 ms to 1.1895 ms.","端到端请求的耗时中位数降了 7.68%。","The median time dropped by 7.68%.","这个单层算子的耗时中位数下降了 15%。","这个算子在每一次配对测试中都更快。","Kernel outputs were bit-identical in all trials.","The median latency of the isolated layer fell by 7.68% and it won every pair.","内核的耗时中位数下降了，是否可以部署？"]},"record":{"mode":"live","events":[{"tool":"read","files":["request.json"]},{"tool":"read","files":["spark.json"]},{"tool":"write","files":["queue.csv","review.json"]}],"summary":{"counts":{"CONFLICT":3,"MATCH":2,"REVIEW":5},"pairs":24,"sentences":10},"receipt":{"version":1,"inputs":[{"path":"request.json","sha256":"a42e247a236d09610f69aa1bd37c0c9d9f5d884e630d3c81b01edcb3a6f52532"},{"path":"spark.json","sha256":"e9f776b8375592d4f5749dcf63aac5dc75d21a82b726aa723ef7624592fb2fa9"}],"outputs":[{"path":"queue.csv","sha256":"fd9fd057934574996853597a40faf79cba33499081c8a76c287ed30cd33ccf4e"},{"path":"review.json","sha256":"de4ff9af67d5c9139589f87774a3fc4cda25804fc8a1f36253a130dc54bb2cfa"}],"executor":[{"path":"operations.json","sha256":"609faf07a85fd12222a391a214f70187fe4d12ed6c013f5c5897655196754804"},{"path":"timing.py","sha256":"1c446b90660262292e6000b07c2fda2e05633387de9ad7b7d113104be01a1fe0"},{"path":"execute.py","sha256":"3dd7d8e2e7c4e91ccc5dfa19ea7cdd3baebbef6da26a5fd9b927ef0147fb8140"},{"path":"tabular.py","sha256":"46b1fa14cfcc20257a5f0805a4e175a71117bf7b69f268427ac4eadb779ad9c7"}],"operation":"paired","parameters":{"source":"request.json","readings":"spark.json","queue":"queue.csv","report":"review.json"},"mutations":[]},"csvFound":true,"elapsedMs":620},"trace":{"info":{"harness":"45b8d5fa06f744e035667becd115bef1b1b212e1","runtime":"4a3635c32fc9f044c2bde9ebeabf50c7e1ec5991","repo":"XHToken/Spark-X2.6-1.7B-GGUF","revision":"547ea7e236a6021ff027eab8e393f1bc38b6de81","model":"Spark-X2.6-1.7B-Q4_K_M","sha256":"7abd9859c10924be3c583945456fa9b25d0569484876105a7b7376f7938fffb7","target":"darwin-arm64","device":"MTL0","status":"ready","settings":{"contextWindow":4096,"outputTokenLimit":256,"idleSeconds":120,"gpuLayers":99,"device":"MTL0","threads":4},"inference":{"temperature":0,"seed":42,"max_tokens":96,"stream":false,"chat_template_kwargs":{"enable_thinking":false}},"node":"v26.0.0","promptId":"2d384a13f3b1559727fb5ff38bc6766915dc9feb63fbc393863f3eb5a797ca59","path":"/v1/chat/completions","loopback":"127.0.0.1","started":"2026-12-23T23:45:56.800Z","startupMs":893,"log":["0.00.233.176 I llama_prepare_model_devices: using device MTL0 (Apple M2 Pro) (unknown id) - 12123 MiB free","0.00.454.688 I load_tensors: offloaded 29/29 layers to GPU","0.00.458.315 I llama_kv_cache:       MTL0 KV buffer size =    56.00 MiB","0.00.478.106 I llama_kv_cache:       MTL0 KV buffer size =    42.00 MiB"],"totalMs":3832.5},"records":[{"id":"P01","textSha":"1ab2f409f2772f00bee17130c40cfc3e3fad28d222c0e3e82a0a9a2ab10ad00c","http":200,"raw":"{\"scope\":\"LAYER\",\"claim\":\"ALL\"}","finish":"stop","tokens":[392,11],"ms":556,"parsed":{"scope":"LAYER","claim":"ALL"}},{"id":"P02","textSha":"4859ea7bc98a98c6734a947978daf254820cc549523dc6e8c9b1abee37dc1079","http":200,"raw":"{\"scope\":\"LAYER\",\"claim\":\"MEDIAN\"}","finish":"stop","tokens":[396,12],"ms":232.9,"parsed":{"scope":"LAYER","claim":"MEDIAN"}},{"id":"P03","textSha":"a007e405a3c4f37e92cec259ccc60b61deb2ee90884580b311a0577e637a0992","http":200,"raw":"{\"scope\":\"LAYER\",\"claim\":\"MEDIAN\"}","finish":"stop","tokens":[406,12],"ms":269.6,"parsed":{"scope":"LAYER","claim":"MEDIAN"}},{"id":"P04","textSha":"dd705488766f6c97e6be35130a54fe1ace40755a72b14bdd0a12ca9de5874f7c","http":200,"raw":"{\"scope\":\"SYSTEM\",\"claim\":\"MEDIAN\"}","finish":"stop","tokens":[398,12],"ms":341.4,"parsed":{"scope":"SYSTEM","claim":"MEDIAN"}},{"id":"P05","textSha":"a4a0b0b49b3071a11d8a3e6e570dcdedff1dc2a8654919fbd62ec901b37a822d","http":200,"raw":"{\"scope\":\"UNCLEAR\",\"claim\":\"MEDIAN\"}","finish":"stop","tokens":[393,13],"ms":286.7,"parsed":{"scope":"UNCLEAR","claim":"MEDIAN"}},{"id":"P06","textSha":"833a598cd21af42d88d285748d24546b1b4ec85297f88a6e300a9903bf95a39a","http":200,"raw":"{\"scope\":\"LAYER\",\"claim\":\"MEDIAN\"}","finish":"stop","tokens":[394,12],"ms":302.2,"parsed":{"scope":"LAYER","claim":"MEDIAN"}},{"id":"P07","textSha":"efa775c83cd3903fbdb6a588d908dcf537a1f081302b194c7b922411271a9b1f","http":200,"raw":"{\"scope\":\"LAYER\",\"claim\":\"ALL\"}","finish":"stop","tokens":[390,11],"ms":235.3,"parsed":{"scope":"LAYER","claim":"ALL"}},{"id":"P08","textSha":"8f63c27e7e4b80fee8e467575463a79ce9b659033bfdeb06581ad27cbe304754","http":200,"raw":"{\"scope\":\"LAYER\",\"claim\":\"EXACT\"}","finish":"stop","tokens":[392,12],"ms":238.4,"parsed":{"scope":"LAYER","claim":"EXACT"}},{"id":"P09","textSha":"6921f0788cc5721b273dd2c1cddf439cecb4ff3681fa6120a373e861fb98894e","http":200,"raw":"{\"scope\":\"LAYER\",\"claim\":\"MEDIAN\"}","finish":"stop","tokens":[402,12],"ms":244.5,"parsed":{"scope":"LAYER","claim":"MEDIAN"}},{"id":"P10","textSha":"5a629a525fa6d45d42c3757d4e2e048db2d3694cce00faee09308145e7c5d7c9","http":200,"raw":"{\"scope\":\"LAYER\",\"claim\":\"MEDIAN\"}","finish":"stop","tokens":[391,12],"ms":229.3,"parsed":{"scope":"LAYER","claim":"MEDIAN"}}]},"report":{"rows":[{"id":"P01","text":"The isolated attention layer was faster in every measured pair.","scope":"LAYER","claim":"ALL","status":"CONFLICT","rule":"EXCEPTION","witness":"s756-r01","line":3,"a_ns":1717958,"b_ns":1731625},{"id":"P02","text":"这个算子的耗时中位数降了 7.68%。","scope":"LAYER","claim":"MEDIAN","status":"MATCH","rule":"PERCENT","witness":"","line":"","a_ns":"","b_ns":""},{"id":"P03","text":"The kernel's median time fell from 1.2884 ms to 1.1895 ms.","scope":"LAYER","claim":"MEDIAN","status":"MATCH","rule":"MILLISECONDS","witness":"","line":"","a_ns":"","b_ns":""},{"id":"P04","text":"端到端请求的耗时中位数降了 7.68%。","scope":"SYSTEM","claim":"MEDIAN","status":"REVIEW","rule":"SCOPE","witness":"","line":"","a_ns":"","b_ns":""},{"id":"P05","text":"The median time dropped by 7.68%.","scope":"UNCLEAR","claim":"MEDIAN","status":"REVIEW","rule":"SCOPE","witness":"","line":"","a_ns":"","b_ns":""},{"id":"P06","text":"这个单层算子的耗时中位数下降了 15%。","scope":"LAYER","claim":"MEDIAN","status":"CONFLICT","rule":"PERCENT","witness":"","line":"","a_ns":"","b_ns":""},{"id":"P07","text":"这个算子在每一次配对测试中都更快。","scope":"LAYER","claim":"ALL","status":"CONFLICT","rule":"EXCEPTION","witness":"s756-r01","line":3,"a_ns":1717958,"b_ns":1731625},{"id":"P08","text":"Kernel outputs were bit-identical in all trials.","scope":"LAYER","claim":"EXACT","status":"REVIEW","rule":"NOT_TIMING","witness":"","line":"","a_ns":"","b_ns":""},{"id":"P09","text":"The median latency of the isolated layer fell by 7.68% and it won every pair.","scope":"LAYER","claim":"MEDIAN","status":"REVIEW","rule":"AMBIGUOUS","witness":"","line":"","a_ns":"","b_ns":""},{"id":"P10","text":"内核的耗时中位数下降了，是否可以部署？","scope":"LAYER","claim":"MEDIAN","status":"REVIEW","rule":"AMBIGUOUS","witness":"","line":"","a_ns":"","b_ns":""}],"stats":{"n":24,"wins":9,"losses":15,"ties":0,"twiceDelta":75542,"twiceA":2576875,"twiceB":2379001,"firstFail":"s756-r01","order":{"A":{"n":12,"wins":4,"losses":8,"ties":0,"twiceDelta":193542},"B":{"n":12,"wins":5,"losses":7,"ties":0,"twiceDelta":25168},"?":{"n":0,"wins":0,"losses":0,"ties":0,"twiceDelta":null}}},"pairs":24,"sentences":10,"counts":{"CONFLICT":3,"MATCH":2,"REVIEW":5}},"csv":"﻿id,text,scope,claim,status,rule,witness,line,a_ns,b_ns\r\nP01,The isolated attention layer was faster in every measured pair.,LAYER,ALL,CONFLICT,EXCEPTION,s756-r01,3,1717958,1731625\r\nP02,这个算子的耗时中位数降了 7.68%。,LAYER,MEDIAN,MATCH,PERCENT,,,,\r\nP03,The kernel's median time fell from 1.2884 ms to 1.1895 ms.,LAYER,MEDIAN,MATCH,MILLISECONDS,,,,\r\nP04,端到端请求的耗时中位数降了 7.68%。,SYSTEM,MEDIAN,REVIEW,SCOPE,,,,\r\nP05,The median time dropped by 7.68%.,UNCLEAR,MEDIAN,REVIEW,SCOPE,,,,\r\nP06,这个单层算子的耗时中位数下降了 15%。,LAYER,MEDIAN,CONFLICT,PERCENT,,,,\r\nP07,这个算子在每一次配对测试中都更快。,LAYER,ALL,CONFLICT,EXCEPTION,s756-r01,3,1717958,1731625\r\nP08,Kernel outputs were bit-identical in all trials.,LAYER,EXACT,REVIEW,NOT_TIMING,,,,\r\nP09,The median latency of the isolated layer fell by 7.68% and it won every pair.,LAYER,MEDIAN,REVIEW,AMBIGUOUS,,,,\r\nP10,内核的耗时中位数下降了，是否可以部署？,LAYER,MEDIAN,REVIEW,AMBIGUOUS,,,,\r\n"}</script>
+<script>
+'use strict'
+// The browser and the CLI use identical, integer-nanosecond arithmetic.
+// The Python Harness operation parses and calculates a second time independently.
+function fail(code,line=0) {
+  throw Object.assign(new Error(code+(line?' (line '+line+')':'')), {code,line})
+}
+function duration(ns,line) {
+  if(!/^\d{1,6}(?:\.\d{1,6})?$/.test(ns)) fail('DURATION',line)
+  const [whole,fraction='']=ns.split('.')
+  const value=Number(whole)*1000000+Number(fraction.padEnd(6,'0'))
+  if(value<=0) fail('DURATION',line)
+  return value
+}
+function pairs(source) {
+  if(typeof source!=='string'||source.length>150000) fail('LENGTH')
+  const lines=source.replace(/^\uFEFF/,'').split(/\r\n?|\n/)
+  while(lines.length&&/^[\t ]*$/.test(lines.at(-1))) lines.pop()
+  const delimiter=lines[0]?.includes('\t')?'\t':','
+  const fields=s=>s.split(delimiter).map(t=>t.replace(/^ +| +$/g,''))
+  const header=fields(lines.shift()??'')
+  const compact=header.length===2
+  if(![2,4].includes(header.length)||header.join('|')!==(compact?'a_ms|b_ms':'pair|first|a_ms|b_ms'))
+    fail('HEADER',1)
+  if(!lines.length||lines.length>2000) fail('COUNT')
+  const seen=new Set()
+  return lines.map((t,i)=>{
+    const line=i+2, row=fields(t)
+    if(row.length!==header.length) fail('COLUMNS',line)
+    const [id,first,a,b]=compact?['r'+(i+1),'?',...row]:row
+    if(!/^[A-Za-z0-9][A-Za-z0-9_.-]{0,30}$/.test(id)) fail('ID',line)
+    if(seen.has(id)) fail('DUP',line)
+    seen.add(id)
+    if(!['A','B','?'].includes(first)) fail('FIRST',line)
+    const left=duration(a,line), right=duration(b,line)
+    return {id,first,a:left,b:right,delta:right-left,line}
+  })
+}
+function request(value) {
+  if(!value||Object.keys(value).sort().join(',')!=='claims,csv,scope,version'||
+     value.version!==1||value.scope!=='layer') fail('SCOPE')
+  if(!Array.isArray(value.claims)||!value.claims.length||value.claims.length>40||
+     !value.claims.every(t=>typeof t==='string' && t.trim() &&
+       !/[\u0000-\u001f\u007f\u2028\u2029\uD800-\uDFFF]/u.test(t)&&[...t].length<=360))
+    fail('CLAIMS')
+  return pairs(value.csv)
+}
+function med2(numbers) {
+  const x=numbers.slice().sort((a,b)=>a-b),mid=x.length>>1
+  return x[mid]+x[mid-1+(x.length%2)]
+}
+function sliceStats(rows) {
+  const n=rows.length
+  const wins=rows.filter(r=>r.delta<0).length,ties=rows.filter(r=>!r.delta).length
+  return {n,wins,ties,losses:n-wins-ties,twiceDelta:n?med2(rows.map(r=>r.delta)):null}
+}
+function measure(rows) {
+  if(!rows.length) fail('COUNT')
+  return {...sliceStats(rows),twiceA:med2(rows.map(r=>r.a)),twiceB:med2(rows.map(r=>r.b)),
+    firstFail:rows.find(r=>r.delta>=0)?.id??null,
+    order:Object.fromEntries(['A','B','?'].map(k=>[k,sliceStats(rows.filter(r=>r.first===k))]))}
+}
+// Values stored at twice the median preserve the half nanosecond for even samples.
+function fixedRatio(num,den,places) {
+  const n=BigInt(Math.abs(num))*10n**BigInt(places),d=BigInt(den)
+  const value=(n*2n+d)/(2n*d), sign=num<0&&value?'-':''
+  const digits=String(value).padStart(places+1,'0')
+  return sign+(places ? digits.slice(0,-places)+'.'+digits.slice(-places) : digits)
+}
+function reduction(stats,places=2) {
+  return fixedRatio(100*(stats.twiceA-stats.twiceB),stats.twiceA,places)
+}
+function decimal(twiceNs,micro=false) {
+  if(twiceNs===null) return '—'
+  return fixedRatio(twiceNs,micro?2000:2000000,micro?4:7).replace(/\.?0+$/,'')
+}
+function sentences(obj) {
+  return obj.claims.map((text,i)=>({text,id:'P'+String(i+1).padStart(2,'0')}))
+}
+
+// UI only. Statistics below always come from the current input, never a cached summary.
+const doc=document, $=id=>doc.getElementById(id)
+const proof=JSON.parse($('proof').textContent)
+const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
+let en=location.hash==='#en'
+let current=proof.source.csv,rows=pairs(current),stats=measure(rows)
+let mode='record',edit=false,exception=false,filter='*'
+let draft='',claims='',scope=false,active=stats.firstFail??rows[0].id
+const tr=(a,b)=>en?b:a
+const btn=(key,label,klass='',extra='')=>`<button type="button" class="${klass}" data-do="${key}" ${extra}>${label}</button>`
+const sign=x=>x>0?'+':''
+const boldDelta=value=>`<b class="${value>0?'up':value<0?'down':''}">${sign(value)}${decimal(value,true)} <i>µs</i></b>`
+const mark=value=>value<0?'win':value>0?'loss':'tie'
+const direction=value=>value<0?tr('B 更快','B faster'):value>0?tr('B 更慢','B slower'):tr('持平','Tied')
+const original=()=>mode==='record'&&proof.isExample
+const barsPage=()=>innerWidth<410?12:innerWidth<660?18:24
+const subrows=()=>exception?rows.filter(r=>r.delta>=0):rows
+const now=()=>rows.find(r=>r.id===active)
+const titleLang=()=>tr('配对计时','Paired timings')
+const sampleText=()=>tr('恢复原表','Restore')
+const relative=()=>stats.twiceB-stats.twiceA
+const pct=()=>{
+  const value=decimal(relative())
+  if(value==='0')return '0%'
+  const p=reduction(stats).replace('-','')
+  return p==='0.00'?tr('不足 0.01%','less than 0.01%'):p+'%'
+}
+function headline(){
+  let con
+  if(!relative()) con=tr('两列中位数相同','Both columns share a median')
+  else if(relative()<0) con=tr('B 的中位耗时少了 '+pct(),'B’s median fell by '+pct())
+  else con=tr('B 的中位耗时多了 '+pct(),'B’s median rose by '+pct())
+  const win=stats.wins, n=stats.n
+  const surprise=relative()<0&&win*2<n
+  return con+tr(surprise?'，却只赢了 ':'，赢了 ',surprise?', yet B won only ':'. B won ')+
+      tr(win+' / '+n+' 轮。',win+' of '+n+(n===1?' pair.':' pairs.'))
+}
+function hero(){
+  const description=original()?tr('单层注意力 · 合成输入 · 预热后计时。A 为原版拼接，B 为直接写入。两者使用相同的因果掩码。','One warm attention layer on synthetic inputs. A concatenates, B writes directly. Both use the same causal mask.'):
+    tr('每行代表同一条件下的一对计时。A 是原版，B 是候选版，时间短的一方获胜。','One pair per row under matching conditions. A is the baseline, B is the candidate. Lower wins.')
+  const source=mode==='own'?tr('本次导入','Imported here'):original()?tr('M2 PRO · 实测样例','M2 PRO · RECORDED EXAMPLE'):tr('本机报告','Local run')
+  return `<div class="hero">
+    <div class="eyebrow"><span class="dot"></span>${source}  /  ${stats.n} ${tr('组配对','PAIRS')}  /  ${tr('仅在当前页面计算','IN THIS TAB ONLY')}</div>
+    <h1>${esc(headline())}</h1>
+    <p class="muted">${description}</p>
+   </div>
+   <div class="metrics">
+   <div class="stat"><small>${tr('A · 原版中位数','A · Baseline median')}</small><b>${decimal(stats.twiceA)} <i>ms</i></b></div>
+   <div class="stat"><small>${tr('B · 候选中位数','B · Candidate median')}</small><b>${decimal(stats.twiceB)} <i>ms</i></b></div>
+   <div class="stat"><small>${tr('逐轮 B − A 的中位数','Median of paired B − A')}</small>${boldDelta(stats.twiceDelta)}</div>
+   </div>`
+}
+const color={win:'var(--aqua)',tie:'#788b85',loss:'var(--coral)'}
+const key=(kind,value)=>`<span><i style="--c:${color[kind]}"></i>${value}</span>`
+const legend=()=>`<div class="legend">
+  ${key('win',tr(stats.wins+' 胜',stats.wins+' faster'))}
+  ${key('tie',tr(stats.ties+' 平',stats.ties+' tied'))}
+  ${key('loss',tr(stats.losses+' 负',stats.losses+' slower'))}</div>`
+function explain(){
+  const diff=relative(),delta=stats.twiceDelta
+  if(stats.n===1)return tr('只有一轮，不能评估稳定性。请收集更多交替顺序的记录。','One pair cannot establish consistency. Collect more pairs with alternating orders.')
+  if(Math.sign(diff)!==Math.sign(delta)){
+    return tr('两种算法给出的方向不同。分别排序再取中位数时，两列中间的数可以来自不同轮次。逐轮先相减，再取中位数，保留了原来的配对。',
+      'The directions differ. The middle values in separately sorted columns may come from different rounds. Taking each difference first preserves the pairs.')
+  }
+  return tr('两列中位数之差和逐轮差值的中位数方向一致。前者比较两组的中心，后者保留逐轮配对。','The direction agrees here. Comparing column medians summarizes each group. Taking the median of the differences keeps the pairs together.')
+}
+function orderRow(k,t){
+  const words=k==='?'?tr('未知顺序','Unknown order'):tr(k+' 先测',k+' first')
+  const band=(n,c)=>`<span style="width:${100*n/t.n}%;background:${c}"></span>`
+  return `<div class="orderrow">
+    <div class="spread small"><strong>${words}</strong>
+    <span>${tr('B 赢了 '+t.wins+' / '+t.n+' 轮','B won '+t.wins+' / '+t.n)}</span></div>
+    <div class="meter" aria-hidden="true">${band(t.wins,color.win)+band(t.ties,color.tie)+band(t.losses,color.loss)}</div>
+    <small class="muted">${tr('逐轮差值中位数','Median difference')} <b class="mono">${sign(t.twiceDelta)}${decimal(t.twiceDelta,true)} µs</b></small>
+    </div>`
+}
+function side(){
+  const o=stats.order, both=o.A.n&&o.B.n
+  const orderNote=!both?tr('至少有一种先后顺序没有记录，无法比较顺序影响。','At least one order is missing. Order effects cannot be compared.'):
+    Math.sign(o.A.twiceDelta)!==Math.sign(o.B.twiceDelta)?
+    tr('两种顺序的差值方向不同。先检查预热、后台负载和测量次序。','The direction changes with order. Check warm-up, background load and run order.'):
+    tr('两种顺序的方向一致。仍需用独立重复排除预热或负载影响。','Both orders point the same way. More runs are needed to rule out warm-up or load effects.')
+  return `<aside class="card stack right">
+    <h2>${tr('先测谁，结果会变吗？','Does order matter?')}</h2>
+    ${Object.entries(o).filter(([,v])=>v.n).map(([k,v])=>orderRow(k,v)).join('')}
+    <p class="small muted">${orderNote}</p>
+    <div class="line"></div>
+    <div class="smallcall">${explain()}</div>
+    </aside>`
+}
+const firstLabel=k=>k==='?'?tr('顺序未知','order unknown'):tr(k+' 先测',k+' first')
+function inspectRow(r){
+  return `<div class="spread"><strong>${esc(r.id)}</strong>
+   <small class="muted">${tr('原表第 '+r.line+' 行','Input line '+r.line)} · ${firstLabel(r.first)}</small></div>
+   <div class="spread"><span>${decimal(2*r.a)} → ${decimal(2*r.b)} ms</span>
+   <strong class="${mark(r.delta)}">${direction(r.delta)} · ${sign(r.delta)}${decimal(2*r.delta,true)} µs</strong></div>`
+}
+function plot(){
+  const subset=subrows(),pos=subset.findIndex(r=>r.id===active)
+  const size=barsPage(),base=Math.floor(pos/size)*size
+  const shown=subset.slice(base,base+size)
+  const limit=Math.max(1,...rows.map(r=>Math.abs(r.delta)))
+  const axis=limit<1000?decimal(limit*2,true):fixedRatio(limit,1000,limit<10000?2:1)
+  const bars=shown.map(r=>{
+    const t=esc(r.id+' · '+direction(r.delta)+' · '+sign(r.delta)+decimal(2*r.delta,true)+' µs')
+    return btn('bar:'+r.line,`<i style="height:${Math.max(2,85*Math.abs(r.delta)/limit)}px"></i>`,'bar '+mark(r.delta),
+      `title="${t}" aria-label="${t}" aria-pressed="${r.id===active}" tabindex="${r.id===active?0:-1}"`)
+  }).join('')
+  const keys=`<div class="keys">
+      ${btn('prev','←','',`aria-label="${tr('上一轮','Previous pair')}" ${pos<=0?'disabled':''}`)}
+      <span class="eyebrow">${pos+1} / ${subset.length}</span>
+      ${btn('next','→','',`aria-label="${tr('下一轮','Next pair')}" ${pos===subset.length-1?'disabled':''}`)}
+    </div>`
+  const currentLabel=tr('选择柱子或用方向键逐轮核对。正值表示 B 更慢。','Select a bar or use arrow keys. Positive values mean B took longer.')
+  return `<div class="spread"><h2>${tr('逐轮耗时差','Time difference')} <small class="muted mono">B − A · µs</small></h2>
+    <div class="segment">${btn('all',tr('全部','All'),!exception?'on':'',`aria-pressed="${!exception}"`)}
+    ${btn('nonwins',tr('只看未赢','Non-wins'),exception?'on':'',`aria-pressed="${exception}" ${stats.firstFail?'':'disabled'}`)}</div></div>
+    <div class="spread">${legend()}${keys}</div>
+    <div class="plot">
+      <div class="axis scale"><span>+${axis}</span><span>0</span><span>−${axis}</span></div>
+      <div class="bars" role="group" aria-label="${tr('逐轮计时差','Paired differences')}">${bars}</div>
+    </div>
+    <div class="spread"><small class="muted">${currentLabel}</small>
+      ${subset.length>size?`<div class="keys">${btn('backPage','‹','',`aria-label="${tr('上一页','Previous group')}" ${base===0?'disabled':''}`)}<small>${base+1}–${base+shown.length} / ${subset.length}</small>${btn('nextPage','›','',`aria-label="${tr('下一页','Next group')}" ${base+size>=subset.length?'disabled':''}`)}</div>`:''}</div>
+    <div class="readout" id="readout" aria-live="polite">${inspectRow(now())}</div>`
+}
+
+const statusText=k=>({REVIEW:tr('待判断','Review'),CONFLICT:tr('数据冲突','Conflict'),MATCH:tr('数据相符','Match')})[k]||tr('待判断','Review')
+function why(r){
+  const map={
+    NOT_TIMING:tr('计时表无法说明输出一致性、内存或其他指标。','Timings cannot establish output equality, memory use or other properties.'),
+    UNPARSED:tr('模型没有返回有效的结构化解读。','Spark did not return a valid interpretation.'),
+    SCOPE:tr('句子没有明确落在单次算子或单层计时范围内。','The claim is outside the stated operation or lacks an explicit scope.'),
+    AMBIGUOUS:tr('有多个判断、问题或不支持的限定词，请逐句复核。','Mixed claims, a question or unsupported wording require human review.'),
+    UNITS:tr('数字、单位或比较方式不在支持范围内。','Number, unit or comparison is unsupported.'),
+    PERCENT:tr('用两列中位数复算，耗时降幅为 ','The reduction from the two column medians is ')+reduction(stats,4)+'%',
+    MILLISECONDS:tr('按句中显示的小数位四舍五入后核对两列中位数。','Both column medians are compared at the precision printed in the sentence.'),
+    EXCEPTION:tr('有一轮持平或变慢，就足以反驳“每次更快”。首个反例见下方。','One tie or loss disproves a strict claim about every measured pair. Here is the first.'),
+    ALL_WON:tr('记录中每一轮都更快。不能推断下次也会更快。','All observed pairs were faster. Future runs are outside this evidence.')
+  }
+  return map[r.rule]??tr('需人工复核。','Check by hand.')
+}
+function claimsList(){
+  return proof.report.rows.map((r,i)=>{
+    const rec=proof.trace.records[i]
+    if(filter!=='*'&&r.status!==filter)return ''
+    return `<details class="claim" ${(i===0||filter!=='*')?'open':''}>
+      <summary><span class="label"><span class="index">${esc(r.id)}</span>
+      <span class="body">${esc(r.text)}</span>
+      <span class="status ${esc(r.status)}">${esc(statusText(r.status))}</span></span></summary>
+      <div class="evidence">
+        <small class="muted">${tr('本地 Spark 的原始返回','Local Spark output')} · ${esc(rec.ms)} ms</small>
+        <code>${esc(rec.raw)}</code>
+        <div><small class="eyebrow">${tr('核对规则','CHECK')} · ${esc(r.rule)}</small><p>${esc(why(r))}</p></div>
+        ${r.witness?btn('witness',esc(r.witness)+' · '+decimal(2*r.a_ns)+' → '+decimal(2*r.b_ns)+' ms ↑'):''}
+      </div>
+    </details>`
+  }).join('')
+}
+function claimCard(){
+  const {report,trace,record}=proof, info=trace.info
+  const head=record.mode==='live'?tr('已保存的本机运行','Recorded local run'):tr('已保存的回放','Recorded replay')
+  const description=tr('Spark 只读句子，判断范围和比较类型。独立检查器读取原表做算术。这里显示已有记录，浏览器不会运行模型。','Spark saw each sentence only. The checker used the table for arithmetic. This page displays a saved trace and runs no model.')
+  const filters=['*','CONFLICT','REVIEW','MATCH'].map(k=>{
+    const count=k==='*'?report.rows.length:report.counts[k]||0
+    return count?`<option value="${k}" ${filter===k?'selected':''}>${k==='*'?tr('全部句子','All claims'):statusText(k)} · ${count}</option>`:''
+  }).join('')
+  const saved=record.receipt.outputs.map(x=>x.path+'  '+x.sha256).join('\n')
+  return `<section class="card stack" id="readings">
+    <div class="spread">
+      <div class="stack" style="gap:5px"><span class="eyebrow">${head} / SparkACEHarness</span><h2>${tr('一句话能被这张表支持吗？','What does the table support?')}</h2></div>
+      <div class="flex"><select id="filter" class="filter" aria-label="${tr('筛选复核结论','Filter by verdict')}">${filters}</select>${btn('queue',tr('下载核对表','Save review CSV'))}</div>
+    </div>
+    <p class="small muted">${description}</p>
+    <div id="claimlist">${claimsList()}</div>
+    <details class="claim"><summary>${tr('运行记录与边界','Run details and limits')}</summary>
+      <div class="trace">
+      <p>${tr('模型也会读错句子。数字相符不代表实验设计正确。需要人工查看范围、原始输入和反例。','Models can misread statements. Matching arithmetic does not validate the experiment. Inspect the input, scope and counterexamples.')}</p>
+      ${original()?`<p>${tr('本页的 A、B 对应四组实验日志中的 B、D。先后是两者在同一轮里的相对顺序，另外两次调用可能在它们之间。','A and B here mean arms B and D of the four-arm experiment. First refers to relative order in a block. Other calls can lie between the two.')}</p>`:''}
+      <code>${esc(info.model+' · '+info.device+' · '+info.target+'\n'+info.started+'\nHarness  '+info.harness+'\nGGUF     '+info.revision+'\n'+saved)}</code>
+      </div>
+    </details>
+  </section>`
+}
+const messages=()=>({
+  LENGTH:tr('文本过长，请控制在 15 万个字符内。','Use at most 150,000 characters.'),
+  COUNT:tr('需要 1 到 2,000 组配对。','Use 1 to 2,000 pairs.'),
+  HEADER:tr('请保留样例中的英文表头，用英文逗号或制表符分列。','Keep one of the sample headers. Separate columns with commas or tabs.'),
+  DURATION:tr('耗时必须是正数，单位毫秒，整数和小数部分各最多六位。','Use positive milliseconds with up to six digits on either side of the decimal.'),
+  COLUMNS:tr('列数和表头不一致。请检查空行、额外的逗号或缺失值。','Column count differs from the header. Check blank rows, extra commas and missing values.'),
+  FIRST:tr('先后顺序只能填 A、B 或英文问号。','First must be A, B or ?.'),
+  ID:tr('编号只能用英文字母或数字开头，可含点、短横线或下划线，最长 31 位。','IDs must start with an ASCII letter or digit and use at most 31 letters, digits, dots, hyphens or underscores.'),
+  DUP:tr('编号重复，不能确定配对关系。','Duplicate pair ID. Use a unique ID for each pair.'),
+  SCOPE:tr('仅在确定记录来自同一算子或同一层时勾选。','Confirm only if all rows measure the same isolated operation or layer.'),
+  CLAIMS:tr('请写 1 到 40 句，每行一句，单句最多 360 字，不含制表符。','Enter 1 to 40 claims, one per line, up to 360 characters with no tabs.'),
+  FILE:tr('文件无法读取，请选择不超过 300 KB 的 UTF-8 纯文本表。','Choose a UTF-8 plain text table up to 300 KB.')
+})
+function problem(e){
+  $('errors').textContent=(e.line?tr('第 '+e.line+' 行 · ','Line '+e.line+' · '):'')+(messages()[e.code]??messages().FILE)
+}
+function compose(){
+  return `<section class="card stack" id="compose">
+    <small class="eyebrow">${tr('选做 · 本机运行','Optional · run locally')}</small>
+    <h2>${tr('让本地 Spark 复核一句话','Check a claim with local Spark')}</h2>
+    <p class="muted">${tr('这一步只生成输入文件，不调用模型。请使用公开或合成数据，写清对象、时间指标和单位。','This only prepares the input file. Use public or synthetic inputs and specify the operation, timing metric and units.')}</p>
+    <label class="stack" style="gap:6px"><strong>${tr('待核对的表述 · 每行一句','Claims · one per line')}</strong>
+      <textarea id="claims" rows="3" maxlength="30000" spellcheck="false" placeholder="${tr('例如，单层算子在每一次配对测试中都更快。','The isolated layer won every pair.')}">${esc(claims)}</textarea>
+    </label>
+    <label class="terms"><input type="checkbox" id="scope" ${scope?'checked':''}><span>${tr('这张表只计时同一个算子或同一层，两列的测试条件一致。','The table measures one operation or layer, with matching conditions for A and B.')}</span></label>
+    <div class="flex">${btn('export',tr('导出 my-pairs.json','Save my-pairs.json'),'primary')}
+      <span class="error" id="errors" role="alert"></span></div>
+    <details><summary>${tr('如何在本机运行','How to run locally')}</summary>
+      <p>${tr('按照仓库里的安装说明准备模型和运行环境。把导出的文件放在仓库根目录，在那里执行下列指令。','Follow the setup guide in the repository. Move the exported input to the repository root and run these commands there.')}</p>
+      <pre class="example">node pairs/run.mjs --live --input my-pairs.json --out my-run
+node pairs/run.mjs --check --out my-run
+node pairs/build.mjs --run my-run --out my-review.html</pre>
+      <p class="muted small">${tr('结果和输入会写进 HTML，转发前请核对内容。','The HTML includes your input and results. Review before sharing.')}</p>
+    </details>
+  </section>`
+}
+
+function editor(){
+  return `<section class="card editor">
+    <div class="spread"><h2>${tr('换一张计时表','Use a different table')}</h2>${btn('cancel',tr('返回','Go back'),'plain')}</div>
+    <p>${tr('一次只放一个测试条件。A、B 必须是同一轮中可比较的两次测量。粘贴时保留配对顺序，不能把两列分别排序。','Use one workload at a time. A and B on each row must be comparable measurements from the same round. Never sort the columns separately.')}</p>
+    <div class="layout">
+      <div class="stack">
+        <div class="spread"><label for="draft"><strong>${tr('粘贴 CSV 或表格内容','Paste CSV or spreadsheet cells')}</strong></label>
+          ${btn('file',tr('选择本地文件','Choose a file'))}
+          <input type="file" id="file" accept=".csv,.tsv,.txt,text/csv,text/tab-separated-values" class="hidden">
+        </div>
+        <textarea spellcheck="false" autocapitalize="off" id="draft" rows="11" placeholder="a_ms,b_ms&#10;1.25,1.10&#10;1.18,1.24">${esc(draft)}</textarea>
+        <span class="error" id="errors" role="alert"></span>
+        <div class="flex">${btn('apply',tr('复核这张表','Review table'),'primary')+btn('loadTiny',tr('试用三行样例','Try three rows'))+btn('clear',tr('清空','Clear'),'plain')}</div>
+        <small class="muted">${tr('只在当前标签页计算。不发起网络请求，不写入浏览器存储。刷新后恢复原表。','Computed in this tab, with no network calls or browser storage. Reloading restores the original table.')}</small>
+      </div>
+      <div class="stack small">
+        <h3>${tr('格式一 · 只知道耗时','Option 1 · Timings only')}</h3>
+        <pre class="example">a_ms,b_ms
+1.25,1.10
+1.18,1.24</pre>
+        <h3>${tr('格式二 · 带编号和先后顺序','Option 2 · IDs and run order')}</h3>
+        <pre class="example">pair,first,a_ms,b_ms
+p1,A,1.25,1.10
+p2,B,1.18,1.24</pre>
+        <p>${tr('first 填先测的一方 A 或 B。未知时用英文问号。编号不可重复。','Use A or B for the version measured first and ? for unknown order. Use unique IDs.')}</p>
+        <p class="muted">${tr('正数毫秒，保留至多六位小数。第一行必须是上述表头。支持英文逗号或制表符，不使用引号、千位分隔符和科学计数法。最多 2,000 行数据。','Positive milliseconds, up to six decimal places. Include the header, then up to 2,000 lines. Use commas or tabs with no quotes, thousands separators or exponents.')}</p>
+      </div>
+    </div>
+  </section>`
+}
+const logo=`<svg viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="#103c38"/><path d="M6 17H28" stroke="#90d5bb"/><path d="M9 10V17M19 6V17" stroke="#ffac84" stroke-width="3"/><path d="M14 17V27M24 17V23" stroke="#73ebc4" stroke-width="3"/></svg>`
+function render(){
+  doc.documentElement.lang=en?'en':'zh-CN'
+  doc.title='Counterrun · '+titleLang()
+  $('head').innerHTML=`<div class="headbar"><div class="brand">${logo}Counterrun<small>${titleLang()}</small></div>
+    <div class="flex">${btn('language',tr('EN','中文'),'plain')}
+    ${edit?'':(mode==='own'?btn('restore',sampleText(),'plain'):'')+btn('input',tr('导入数据','Import data'),'primary')}</div></div>`
+  $('app').innerHTML=edit?editor():hero()+`<div class="layout"><section id="sample" class="card chart">${plot()}</section>${side()}</div>
+    <div class="spread">
+    <div class="flex">${btn('table',tr('导出配对数据','Export pairs'))+btn('summary',tr('下载复核摘要','Save summary'))}</div>
+      ${btn('focus',mode==='record'?tr('查看 Spark 记录 ↓','View Spark trace ↓'):tr('为本地模型准备输入 ↓','Prepare local input ↓'),'plain')}
+    </div>`+(mode==='record'?claimCard():compose())
+  $('foot').innerHTML=`<span class="small muted">${tr('数据在当前页面处理。开启链接才会访问外部网站。','Data stays in this tab. External links open only on request.')}</span>
+    <div class="flex small">
+    ${!edit&&original()?' <a href="https://github.com/SunXT-0719/DeepInfer-Mac/blob/b1a7972bea2ca695e0a62be7e5f591639b06dd0d/paper/logs/q8-join-factorial/gapped-short.jsonl" rel="noreferrer" target="_blank">'+tr('原始实验日志','Source data')+'</a>':''}
+    <a target="_blank" rel="noreferrer" href="https://github.com/SunXT-0719/counterrun/tree/main/pairs">${tr('使用说明与源码','Guide and code')}</a></div>`
+}
+function download(name,data,type){
+  const u=URL.createObjectURL(new Blob([data],{type:type+';charset=utf-8'}))
+  const link=doc.createElement('a')
+  link.download=name
+  link.href=u
+  doc.body.append(link)
+  link.click()
+  link.remove()
+  setTimeout(()=>URL.revokeObjectURL(u),2000)
+}
+function summaryText(){
+  const pair=rows.find(r=>r.id===stats.firstFail)
+  const data=[
+    'Counterrun  /  '+titleLang()+'  /  '+(mode==='own'?tr('自选数据','Imported'):tr('已记录','Recorded')),
+    headline(),tr('A 列中位数','Median A')+'  '+decimal(stats.twiceA)+' ms',
+    tr('B 列中位数','Median B')+'  '+decimal(stats.twiceB)+' ms',
+    tr('逐轮差值中位数','Median paired difference')+' (B − A)  '+decimal(stats.twiceDelta,true)+' µs',
+    tr('B 胜 / 平 / 负','B wins / ties / losses')+'  '+[stats.wins,stats.ties,stats.losses].join(' / '),
+    ...Object.entries(stats.order).filter(([,o])=>o.n).map(([k,o])=>firstLabel(k)+'  '+o.wins+'/'+o.n+'  '+decimal(o.twiceDelta,true)+' µs'),
+    pair?tr('首个未赢的配对','First non-win')+'  '+pair.id+'  '+decimal(2*pair.a)+' → '+decimal(2*pair.b)+' ms':tr('所有记录均胜出。','B won every recorded pair.'),
+    explain(),tr('只描述本表的计时。没有检验结果正确性或统计显著性。','This describes recorded timings only. Correctness and significance have not been tested.')
+  ]
+  if(original())data.push(tr('示例的 A 和 B 分别是四组实验的 B 和 D。','A and B refer to arms B and D of the four-arm experiment.'))
+  return data.join('\n')+'\n'
+}
+function select(index,keyboard=false){
+  const a=subrows()
+  active=a[Math.min(a.length-1,Math.max(0,index))].id
+  $('sample').innerHTML=plot()
+  if(keyboard)doc.querySelector('.bar[aria-pressed=true]').focus({preventScroll:true})
+}
+function replace(source,isOwn){
+  const fresh=pairs(source)
+  current=source
+  rows=fresh
+  stats=measure(rows)
+  active=stats.firstFail??rows[0].id
+  edit=false
+  exception=false
+  filter='*'
+  claims=''
+  scope=false
+  draft=''
+  mode=isOwn?'own':'record'
+  render()
+  scrollTo(0,0)
+}
+function command(key){
+  if(key==='language'){en=!en;return render()}
+  if(key==='input'){draft=mode==='own'?current:'';edit=true;render();scrollTo(0,0);return $('draft').focus({preventScroll:true})}
+  if(key==='restore')return replace(proof.source.csv,false)
+  if(key==='cancel'){edit=false;return render()}
+  if(key==='file')return $('file').click()
+  if(key==='loadTiny'||key==='clear'){
+    $('draft').value=draft=key==='clear'?'':'pair,first,a_ms,b_ms\np1,A,2,1.5\np2,B,2.1,2.1\np3,?,2.4,2.5\n'
+    $('errors').textContent=''
+    return $('draft').focus()
+  }
+  if(key==='apply'){
+    try{replace(draft,true)}catch(e){problem(e)}
+    return
+  }
+  if(key==='export'){
+    try{
+      const payload={version:1,scope:scope?'layer':'',csv:current,
+        claims:claims.split(/\r\n?|\n/).map(x=>x.trim()).filter(Boolean)}
+      request(payload)
+      $('errors').textContent=''
+      download('my-pairs.json',JSON.stringify(payload,null,2)+'\n','application/json')
+    }catch(e){problem(e)}
+    return
+  }
+  if(key==='table'){
+    const table=['pair,first,a_ms,b_ms',...rows.map(r=>[r.id,r.first,decimal(2*r.a),decimal(2*r.b)].join(','))]
+    return download('timings.csv',table.join('\r\n')+'\r\n','text/csv')
+  }
+  if(key==='queue')return download('queue.csv',proof.csv,'text/csv')
+  if(key==='summary')return download('summary.txt',summaryText(),'text/plain')
+  if(key==='focus')return $(mode==='record'?'readings':'compose').scrollIntoView()
+  if(key==='all'||key==='nonwins'){
+    exception=key==='nonwins'
+    const group=subrows()
+    return select(Math.max(0,group.findIndex(r=>r.id===active)))
+  }
+  if(key==='witness'){
+    exception=false
+    select(rows.findIndex(r=>r.id===stats.firstFail),true)
+    return $('sample').scrollIntoView({block:'center'})
+  }
+  const i=subrows().findIndex(r=>r.id===active)
+  if(key.startsWith('bar:'))return select(subrows().findIndex(r=>r.line===Number(key.split(':')[1])),true)
+  if(key==='prev'||key==='next')return select(i+(key==='next'?1:-1),true)
+  if(key==='backPage'||key==='nextPage'){
+    const size=barsPage()
+    return select(size*(Math.floor(i/size)+(key==='nextPage'?1:-1)),true)
+  }
+}
+doc.addEventListener('click',e=>{
+  const b=e.target.closest('button[data-do]')
+  if(b&&!b.disabled)command(b.dataset.do)
+})
+doc.addEventListener('keydown',e=>{
+  if(!e.target.matches('.bar'))return
+  const i=subrows().findIndex(r=>r.id===active)
+  const target={ArrowLeft:i-1,ArrowRight:i+1,Home:0,End:subrows().length-1}[e.key]
+  if(Number.isInteger(target)){e.preventDefault();select(target,true)}
+})
+doc.addEventListener('input',e=>{
+  const el=e.target
+  if(el.id==='draft')draft=el.value
+  if(el.id==='claims')claims=el.value
+  if(el.id==='scope')scope=el.checked
+  if($('errors'))$('errors').textContent=''
+})
+doc.addEventListener('change',async e=>{
+  if(e.target.id==='filter'){
+    filter=e.target.value
+    $('claimlist').innerHTML=claimsList()
+  }
+  if(e.target.id==='file'&&e.target.files?.length){
+    const file=e.target.files[0],initial=draft
+    try{
+      if(file.size>300000)fail('FILE')
+      const body=new TextDecoder('utf-8',{fatal:true}).decode(await file.arrayBuffer())
+      if(!e.target.isConnected||draft!==initial)return
+      if(body.length>150000)fail('LENGTH')
+      $('draft').value=draft=body
+      $('errors').textContent=''
+    }catch(err){if(e.target.isConnected)problem(err)}
+    e.target.value=''
+  }
+})
+let size=barsPage()
+addEventListener('resize',()=>{if(size!==barsPage()){size=barsPage();if(!edit)$('sample').innerHTML=plot()}})
+render()
+
+</script>
+</body>
+</html>

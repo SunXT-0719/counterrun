@@ -216,6 +216,7 @@ function desk(){
  <div class="between wrap"><div class="byline"><b class="good">Spark 1.7B</b>　${labels()[r.scope]} 　/　 ${labels()[r.claim]}　<span class="mono tiny">${L("推理","model")} ${t.ms} ms</span></div>${btn('page:trace',L('追踪这句话 ↗','Trace this claim ↗'),'plain')}</div>
  <div class="reason">${fact(r,d)}</div>${warn}</article>
  <section id="chart" class="chart">${chart()}</section>
+ ${app.scores?`<div class="between wrap small"><span>${L('同一轮先相减，再取中位数，结果会改变吗？','What if you take the difference inside each pair first?')}</span><a target="_blank" rel="noreferrer" href="https://sunxt-0719.github.io/counterrun/pairs.html${state.zh?'':'#en'}">${L('导入自己的计时表 ↗','Try your own timings ↗')}</a></div>`:''}
  <div class="box numbers">
  ${metrics(L('耗时中位数 · ms','Median time · ms'),fmt(d.medianOff,prec)+' → '+fmt(d.medianOn,prec),L('相对变化','Relative change')+' '+(d.reduction>=0?'−':'+')+fmt(Math.abs(d.reduction))+'%')}
  ${metrics(L('最大峰值增量 · MiB','Max peak delta · MiB'),fmt(d.peakOff)+' → '+fmt(d.peakOn),L('仅计调用期间的 MLX 增量','Increment during the call only'))}

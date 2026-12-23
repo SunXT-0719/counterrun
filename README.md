@@ -4,6 +4,10 @@
 
 [Open the interactive desk](https://sunxt-0719.github.io/counterrun/) · [Save offline](https://raw.githubusercontent.com/SunXT-0719/counterrun/main/docs/index.html) · [Read the CSV](proof/demo/review.csv) · [Reproduce](GETTING_STARTED.md) · [检查步骤](WALKTHROUGH.md)
 
+**[Try your own paired timings](https://sunxt-0719.github.io/counterrun/pairs.html#en) · [导入自己的计时表](https://sunxt-0719.github.io/counterrun/pairs.html)**
+
+Paste two columns from a spreadsheet. In a separate 24-pair experiment the median fell by 7.68%, yet only 9 pairs got faster. Find the first exception, split the results by run order or [run the local Spark check on your own statements](pairs/README.md). The original study and its archived scores are unchanged.
+
 ![Review desk with 36 paired runs, including six slower trials](screenshots/05-desk.png)
 
 A maintainer checking a performance PR can read the original sentence, follow a counterexample to its raw line, inspect the model output and export a review decision. The bilingual desk works as one HTML file with no external assets. It replays recorded work. New inference is a separate local command.

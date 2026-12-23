@@ -1,0 +1,11 @@
+﻿id,text,scope,claim,status,rule,witness,line,a_ns,b_ns
+P01,The isolated attention layer was faster in every measured pair.,LAYER,ALL,CONFLICT,EXCEPTION,s756-r01,3,1717958,1731625
+P02,这个算子的耗时中位数降了 7.68%。,LAYER,MEDIAN,MATCH,PERCENT,,,,
+P03,The kernel's median time fell from 1.2884 ms to 1.1895 ms.,LAYER,MEDIAN,MATCH,MILLISECONDS,,,,
+P04,端到端请求的耗时中位数降了 7.68%。,SYSTEM,MEDIAN,REVIEW,SCOPE,,,,
+P05,The median time dropped by 7.68%.,UNCLEAR,MEDIAN,REVIEW,SCOPE,,,,
+P06,这个单层算子的耗时中位数下降了 15%。,LAYER,MEDIAN,CONFLICT,PERCENT,,,,
+P07,这个算子在每一次配对测试中都更快。,LAYER,ALL,CONFLICT,EXCEPTION,s756-r01,3,1717958,1731625
+P08,Kernel outputs were bit-identical in all trials.,LAYER,EXACT,REVIEW,NOT_TIMING,,,,
+P09,The median latency of the isolated layer fell by 7.68% and it won every pair.,LAYER,MEDIAN,REVIEW,AMBIGUOUS,,,,
+P10,内核的耗时中位数下降了，是否可以部署？,LAYER,MEDIAN,REVIEW,AMBIGUOUS,,,,

@@ -1,0 +1,164 @@
+{
+  "rows": [
+    {
+      "id": "P01",
+      "text": "The isolated attention layer was faster in every measured pair.",
+      "scope": "LAYER",
+      "claim": "ALL",
+      "status": "CONFLICT",
+      "rule": "EXCEPTION",
+      "witness": "s756-r01",
+      "line": 3,
+      "a_ns": 1717958,
+      "b_ns": 1731625
+    },
+    {
+      "id": "P02",
+      "text": "这个算子的耗时中位数降了 7.68%。",
+      "scope": "LAYER",
+      "claim": "MEDIAN",
+      "status": "MATCH",
+      "rule": "PERCENT",
+      "witness": "",
+      "line": "",
+      "a_ns": "",
+      "b_ns": ""
+    },
+    {
+      "id": "P03",
+      "text": "The kernel's median time fell from 1.2884 ms to 1.1895 ms.",
+      "scope": "LAYER",
+      "claim": "MEDIAN",
+      "status": "MATCH",
+      "rule": "MILLISECONDS",
+      "witness": "",
+      "line": "",
+      "a_ns": "",
+      "b_ns": ""
+    },
+    {
+      "id": "P04",
+      "text": "端到端请求的耗时中位数降了 7.68%。",
+      "scope": "SYSTEM",
+      "claim": "MEDIAN",
+      "status": "REVIEW",
+      "rule": "SCOPE",
+      "witness": "",
+      "line": "",
+      "a_ns": "",
+      "b_ns": ""
+    },
+    {
+      "id": "P05",
+      "text": "The median time dropped by 7.68%.",
+      "scope": "UNCLEAR",
+      "claim": "MEDIAN",
+      "status": "REVIEW",
+      "rule": "SCOPE",
+      "witness": "",
+      "line": "",
+      "a_ns": "",
+      "b_ns": ""
+    },
+    {
+      "id": "P06",
+      "text": "这个单层算子的耗时中位数下降了 15%。",
+      "scope": "LAYER",
+      "claim": "MEDIAN",
+      "status": "CONFLICT",
+      "rule": "PERCENT",
+      "witness": "",
+      "line": "",
+      "a_ns": "",
+      "b_ns": ""
+    },
+    {
+      "id": "P07",
+      "text": "这个算子在每一次配对测试中都更快。",
+      "scope": "LAYER",
+      "claim": "ALL",
+      "status": "CONFLICT",
+      "rule": "EXCEPTION",
+      "witness": "s756-r01",
+      "line": 3,
+      "a_ns": 1717958,
+      "b_ns": 1731625
+    },
+    {
+      "id": "P08",
+      "text": "Kernel outputs were bit-identical in all trials.",
+      "scope": "LAYER",
+      "claim": "EXACT",
+      "status": "REVIEW",
+      "rule": "NOT_TIMING",
+      "witness": "",
+      "line": "",
+      "a_ns": "",
+      "b_ns": ""
+    },
+    {
+      "id": "P09",
+      "text": "The median latency of the isolated layer fell by 7.68% and it won every pair.",
+      "scope": "LAYER",
+      "claim": "MEDIAN",
+      "status": "REVIEW",
+      "rule": "AMBIGUOUS",
+      "witness": "",
+      "line": "",
+      "a_ns": "",
+      "b_ns": ""
+    },
+    {
+      "id": "P10",
+      "text": "内核的耗时中位数下降了，是否可以部署？",
+      "scope": "LAYER",
+      "claim": "MEDIAN",
+      "status": "REVIEW",
+      "rule": "AMBIGUOUS",
+      "witness": "",
+      "line": "",
+      "a_ns": "",
+      "b_ns": ""
+    }
+  ],
+  "stats": {
+    "n": 24,
+    "wins": 9,
+    "losses": 15,
+    "ties": 0,
+    "twiceDelta": 75542,
+    "twiceA": 2576875,
+    "twiceB": 2379001,
+    "firstFail": "s756-r01",
+    "order": {
+      "A": {
+        "n": 12,
+        "wins": 4,
+        "losses": 8,
+        "ties": 0,
+        "twiceDelta": 193542
+      },
+      "B": {
+        "n": 12,
+        "wins": 5,
+        "losses": 7,
+        "ties": 0,
+        "twiceDelta": 25168
+      },
+      "?": {
+        "n": 0,
+        "wins": 0,
+        "losses": 0,
+        "ties": 0,
+        "twiceDelta": null
+      }
+    }
+  },
+  "pairs": 24,
+  "sentences": 10,
+  "counts": {
+    "CONFLICT": 3,
+    "MATCH": 2,
+    "REVIEW": 5
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "mode": "live",
+  "events": [
+    {
+      "tool": "read",
+      "files": [
+        "request.json"
+      ]
+    },
+    {
+      "tool": "read",
+      "files": [
+        "spark.json"
+      ]
+    },
+    {
+      "tool": "write",
+      "files": [
+        "queue.csv",
+        "review.json"
+      ]
+    }
+  ],
+  "summary": {
+    "counts": {
+      "CONFLICT": 3,
+      "MATCH": 2,
+      "REVIEW": 5
+    },
+    "pairs": 24,
+    "sentences": 10
+  },
+  "receipt": {
+    "version": 1,
+    "inputs": [
+      {
+        "path": "request.json",
+        "sha256": "a42e247a236d09610f69aa1bd37c0c9d9f5d884e630d3c81b01edcb3a6f52532"
+      },
+      {
+        "path": "spark.json",
+        "sha256": "e9f776b8375592d4f5749dcf63aac5dc75d21a82b726aa723ef7624592fb2fa9"
+      }
+    ],
+    "outputs": [
+      {
+        "path": "queue.csv",
+        "sha256": "fd9fd057934574996853597a40faf79cba33499081c8a76c287ed30cd33ccf4e"
+      },
+      {
+        "path": "review.json",
+        "sha256": "de4ff9af67d5c9139589f87774a3fc4cda25804fc8a1f36253a130dc54bb2cfa"
+      }
+    ],
+    "executor": [
+      {
+        "path": "operations.json",
+        "sha256": "609faf07a85fd12222a391a214f70187fe4d12ed6c013f5c5897655196754804"
+      },
+      {
+        "path": "timing.py",
+        "sha256": "1c446b90660262292e6000b07c2fda2e05633387de9ad7b7d113104be01a1fe0"
+      },
+      {
+        "path": "execute.py",
+        "sha256": "3dd7d8e2e7c4e91ccc5dfa19ea7cdd3baebbef6da26a5fd9b927ef0147fb8140"
+      },
+      {
+        "path": "tabular.py",
+        "sha256": "46b1fa14cfcc20257a5f0805a4e175a71117bf7b69f268427ac4eadb779ad9c7"
+      }
+    ],
+    "operation": "paired",
+    "parameters": {
+      "source": "request.json",
+      "readings": "spark.json",
+      "queue": "queue.csv",
+      "report": "review.json"
+    },
+    "mutations": []
+  },
+  "csvFound": true,
+  "elapsedMs": 620
+}

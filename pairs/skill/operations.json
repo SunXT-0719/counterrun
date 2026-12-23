@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "script": "timing.py",
+  "operations": {
+    "paired": {
+      "description": "Review one scope of paired timings against literal timing claims interpreted locally by Spark.",
+      "function": "review",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "source": {"type": "string", "const": "request.json"},
+          "readings": {"type": "string", "const": "spark.json"},
+          "queue": {"type": "string", "const": "queue.csv"},
+          "report": {"type": "string", "const": "review.json"}
+        },
+        "required": ["source", "readings", "queue", "report"],
+        "additionalProperties": false
+      },
+      "reads": ["source", "readings"],
+      "writes": ["queue", "report"],
+      "args": [
+        {"parameter": "source", "read": "json"},
+        {"parameter": "readings", "read": "json"},
+        {"parameter": "queue", "read": "inline"}
+      ],
+      "result_file": "report",
+      "summary_fields": ["counts", "pairs", "sentences"]
+    }
+  }
+}
