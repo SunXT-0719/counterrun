@@ -5,3 +5,7 @@ local/
 *.pyc
 runs/
 .venv/
+local-*/
+my-*/
+my-*.html
+my-claims.json
