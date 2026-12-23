@@ -1,0 +1,95 @@
+{
+  "mode": "replay",
+  "events": [
+    {
+      "tool": "read",
+      "files": [
+        "trials.jsonl"
+      ]
+    },
+    {
+      "tool": "read",
+      "files": [
+        "claims.json"
+      ]
+    },
+    {
+      "tool": "read",
+      "files": [
+        "spark.json"
+      ]
+    },
+    {
+      "tool": "write",
+      "files": [
+        "review.csv",
+        "review.json"
+      ]
+    }
+  ],
+  "summary": {
+    "counts": {
+      "CONFLICT": 12,
+      "MATCH": 13,
+      "REVIEW": 15
+    },
+    "pairs": 144,
+    "sentences": 40
+  },
+  "receipt": {
+    "version": 1,
+    "inputs": [
+      {
+        "path": "trials.jsonl",
+        "sha256": "d3c9eee4518c73711020684a0e91d08516a4909b5a7c0320f3217854637de44d"
+      },
+      {
+        "path": "claims.json",
+        "sha256": "4c484d5470f2f761af4d2fdaecc6bd79c4ab57bff11c8d7549b616cca80f908f"
+      },
+      {
+        "path": "spark.json",
+        "sha256": "bb14a5b4a9664b5610fe0ee937337e4484f8926bc72a3fdc4b900ceec91cf2fc"
+      }
+    ],
+    "outputs": [
+      {
+        "path": "review.csv",
+        "sha256": "85a42dd4480f7b5e7e9bff32ff7f69efebcad72228ed097e775c64f9ad014bf1"
+      },
+      {
+        "path": "review.json",
+        "sha256": "9984a7f42e64dbeca1b36bc9a7eea94f6ba9575978d94b6de634293eacf4f145"
+      }
+    ],
+    "executor": [
+      {
+        "path": "operations.json",
+        "sha256": "561b7daf35e22ba98959d830d4949a87a68146eb33532273a0cb849a0703485c"
+      },
+      {
+        "path": "judge.py",
+        "sha256": "cc146f85a8407edaeabd734b53e8f743762cdcad0d2c9a6bfe701485ca135725"
+      },
+      {
+        "path": "execute.py",
+        "sha256": "3dd7d8e2e7c4e91ccc5dfa19ea7cdd3baebbef6da26a5fd9b927ef0147fb8140"
+      },
+      {
+        "path": "tabular.py",
+        "sha256": "46b1fa14cfcc20257a5f0805a4e175a71117bf7b69f268427ac4eadb779ad9c7"
+      }
+    ],
+    "operation": "review",
+    "parameters": {
+      "trials": "trials.jsonl",
+      "sentences": "claims.json",
+      "interpretations": "spark.json",
+      "queue": "review.csv",
+      "report": "review.json"
+    },
+    "mutations": []
+  },
+  "csvFound": true,
+  "elapsedMs": 612
+}

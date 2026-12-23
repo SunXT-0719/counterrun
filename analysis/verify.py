@@ -79,6 +79,13 @@ def verify(root):
         check((row["pairs"], row["wins"]) == (measured["n"], measured["wins"]), "Wrong denominator")
         if row["rule"] in {"ALL_WON", "EXCEPTION"}:
             check((row["status"] == "MATCH") == (row["wins"] == row["pairs"]), "Quantifier error")
+        if "counterexample" in row:
+            if row["rule"] == "EXCEPTION":
+                p = next(p for p in measured["pairs"] if p["before"] <= p["after"])
+                prefix = f"line {p['line']} / seed {p['seed']} / rep {p['rep']} / "
+                check(row["counterexample"].startswith(prefix), "First exception")
+            else:
+                check(not row["counterexample"], "Spurious counterexample")
     check(report["counts"] == Counter(row["status"] for row in rows), "Disposition totals")
     return dict(rows=len(rows), shapes=len(dataset), pairs=pairs, observations=2*pairs,
                 nonWins=misses, csv="verified", quantities="verified")

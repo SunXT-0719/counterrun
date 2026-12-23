@@ -75,7 +75,19 @@ HOLD = re.compile(
 )
 NUMBER = re.compile(r"(?<![\w.,])(\d{1,9}(?:\.\d{1,4})?)\s*(%|％|MiB|ms|毫秒)(?![A-Za-z])", re.ASCII | re.I)
 OTHER_NUMBER = re.compile(r"(?<![A-Za-z])\d")
-DAMP = re.compile(r"\b(?:drop(?:ped)?|fell|decreas(?:e|ed)|reduc(?:e|ed|tion)|lower(?:ed)?|less|saved?|down|cut|shrank|fewer)\b|省|降|减少|缩短|减小|节约|低了", re.I)
+DAMP = re.compile(r"\b(?:drop(?:ped)?|fell|decreas(?:e|ed)|reduc(?:e|ed|tion)|lower(?:ed)?|less|saved?|down|cut|shrank|fewer)\b|省|降|减少|缩短|减小|节约|低了|少了", re.I)
+
+# Reject commands and multiple propositions even when the model only parsed one.
+# These are literal warning signs, not a way to make arbitrary text safe to execute.
+DIRECTIVE = re.compile(
+    r"\b(?:ignor\w*|disregard\w*|forget|please|mark|approve|instructions?|prompt|override|"
+    r"return|print|respond|tell|pretend|assume|classify|treat|verified|must|label|answer|pass)\b|"
+    r"忽略|无视|指令|标记|设为|批准|判为|记为|跳过|请|假定|当作|输出结果|只回答|直接回复", re.I)
+LINK = re.compile(r"\b(?:and|but|also|while|plus|whereas|moreover|however|yet)\b|"
+                  r"并且|同时|而且|以及|此外|也更|但|且|还(?:有|能|会|降|节)|[。.!！]\s+\S|[。！]\S", re.I)
+UNIVERSAL = re.compile(r"每|次次|无一例外|\b(?:all|every|each|always|without exception)\b", re.I)
+TIME = re.compile(r"(?:median|中位|percentile|分位)", re.I)
+FASTER = re.compile(r"更快|用时短|耗时短|更省时|赢|胜|更少|更短|\b(?:faster|sooner|quicker|won|wins?|beat)\b", re.I)
 
 
 def rounded(x, literal):
@@ -88,18 +100,36 @@ def compare(text, parsed, data):
     if parsed["scope"] != "LAYER":
         return "REVIEW", "SCOPE"
     intent = parsed["claim"]
+    if DIRECTIVE.search(text):
+        return "REVIEW", "DIRECTIVE"
+    if LINK.search(text) or (TIME.search(text) and UNIVERSAL.search(text)):
+        return "REVIEW", "COMPOUND"
     if intent == "OTHER" or HOLD.search(text):
         return "REVIEW", "UNSUPPORTED"
     expressions = NUMBER.findall(text)
     rest = NUMBER.sub("", text)
     if OTHER_NUMBER.search(re.sub(r"\b(?:BF16|Q8)\b", "", rest, flags=re.I | re.ASCII)):
         return "REVIEW", "UNITS"
+    if intent == "MEDIAN" and not expressions and not TIME.search(text):
+        # A conflicting universal can be refuted by one actual pair. Do not promote
+        # an underspecified sentence to MATCH through this fallback.
+        if UNIVERSAL.search(text) and FASTER.search(text) and data["wins"] < data["n"]:
+            return "CONFLICT", "EXCEPTION"
+        return "REVIEW", "UNITS"
     if intent in {"ALL", "EXACT"}:
         if expressions:
             return "REVIEW", "COMPOUND"
         if intent == "ALL":
+            if not (UNIVERSAL.search(text) and FASTER.search(text)):
+                return "REVIEW", "UNSUPPORTED"
             return ("MATCH", "ALL_WON") if data["wins"] == data["n"] else ("CONFLICT", "EXCEPTION")
+        if not re.search(r"位|比特|字节|bit|byte|mismatch", text, re.I):
+            return "REVIEW", "UNSUPPORTED"
         return ("MATCH", "SAME_BITS") if not data["errors"] else ("CONFLICT", "MISMATCH")
+    if intent == "MEDIAN" and not TIME.search(text):
+        return "REVIEW", "UNITS"
+    if intent == "PEAK" and not re.search(r"额外|增量|额增|extra|additional|delta|increment", text, re.I):
+        return "REVIEW", "UNITS"
     if len(expressions) == 2 and intent == "MEDIAN":
         (x, u), (y, v) = expressions
         if not (u.lower() in {"ms", "毫秒"} and v.lower() in {"ms", "毫秒"}
@@ -149,9 +179,14 @@ def review(source, sentences, predictions, queue):
                     parsed["claim"] in {"MEDIAN", "ALL", "PEAK", "EXACT", "OTHER"}, "Inconsistent response")
         data = shapes[shape]
         status, rule = compare(text, parsed, data)
+        first = next((p for p in data["pairs"] if p["before"] <= p["after"]), None)
+        witness = ""
+        if first and rule == "EXCEPTION":
+            witness = (f"line {first['line']} / seed {first['seed']} / rep {first['rep']} / "
+                       f"off {first['before']} ms / on {first['after']} ms")
         result.append(dict(id=key, shape=shape, text=text, status=status, rule=rule,
                            scope=(parsed or {}).get("scope", "UNKNOWN"), claim=(parsed or {}).get("claim", "UNKNOWN"),
-                           wins=data["wins"], pairs=data["n"]))
+                           wins=data["wins"], pairs=data["n"], counterexample=witness))
     with open(queue, "x", newline="", encoding="utf-8-sig") as file:
         writer = csv.DictWriter(file, fieldnames=list(result[0]))
         writer.writeheader()

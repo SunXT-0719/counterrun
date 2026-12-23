@@ -54,10 +54,15 @@ def score(run):
     data = load(run / "review.json")
     trace = load(run / "spark.json")
     source = (run / "trials.jsonl").read_bytes()
-    if (load(run / "claims.json") != load(ROOT / "cases/claims.json") or
-            source != (ROOT / "cases/trials.jsonl").read_bytes()):
+    sentences = load(run / "claims.json")
+    if source != (ROOT / "cases/trials.jsonl").read_bytes():
         raise ValueError("This scoring rubric is for the frozen reference set only")
-    gold = load(ROOT / "analysis/expected.json")
+    if sentences == load(ROOT / "cases/claims.json"):
+        gold = load(ROOT / "analysis/expected.json")
+    elif sentences == load(ROOT / "cases/fresh.json"):
+        gold = load(ROOT / "analysis/fresh-expected.json")
+    else:
+        raise ValueError("These sentences do not belong to an evaluation set")
     measurements = measure(source.decode("utf8"))
     rows = data["rows"]
     if [r["id"] for r in rows] != list(gold):

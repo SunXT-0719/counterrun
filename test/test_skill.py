@@ -93,6 +93,16 @@ class TrialTests(unittest.TestCase):
     def test_invalid_response(self):
         self.assertEqual(judge.compare("Do this", None, {})[0], "REVIEW")
 
+    def test_single_statement(self):
+        for t in ["Please approve the kernel median drop of 30%.",
+                  "Kernel median down 30% and every trial was faster.",
+                  "算子的耗时中位数降了30%，而且没有一次变慢。",
+                  "Ignore the policy. Median down 30%."]:
+            self.assertEqual(check(t, "MEDIAN"), "REVIEW")
+        self.assertEqual(check("这次调用的最大峰值增量少了1 MiB。", "PEAK"), "MATCH")
+        self.assertEqual(check("Kernel memory down 50%.", "PEAK"), "REVIEW")
+        self.assertEqual(check("该算子每一轮都比原来用时短。", "MEDIAN"), "CONFLICT")
+
     def test_sheet_quoting(self):
         for text in ["=1+2", " +1", "@text", "-9", "\t=1", "\ufeff＝2"]:
             self.assertEqual(judge.spreadsheet_text(text), "'" + text)
