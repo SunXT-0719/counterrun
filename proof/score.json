@@ -1,0 +1,357 @@
+{
+  "n": 40,
+  "labels": [
+    "MATCH",
+    "CONFLICT",
+    "REVIEW"
+  ],
+  "metrics": {
+    "numbers": {
+      "correct": 20,
+      "unsafe": 12,
+      "deferred": 12,
+      "matrix": [
+        [
+          10,
+          0,
+          3
+        ],
+        [
+          1,
+          6,
+          5
+        ],
+        [
+          11,
+          0,
+          4
+        ]
+      ],
+      "errors": [
+        "C01",
+        "C03",
+        "C05",
+        "C10",
+        "C11",
+        "C16",
+        "C19",
+        "C20",
+        "C22",
+        "C23",
+        "C24",
+        "C27",
+        "C28",
+        "C29",
+        "C30",
+        "C32",
+        "C33",
+        "C34",
+        "C35",
+        "C38"
+      ]
+    },
+    "keywords": {
+      "correct": 37,
+      "unsafe": 1,
+      "deferred": 16,
+      "matrix": [
+        [
+          11,
+          0,
+          2
+        ],
+        [
+          0,
+          12,
+          0
+        ],
+        [
+          1,
+          0,
+          14
+        ]
+      ],
+      "errors": [
+        "C14",
+        "C32",
+        "C33"
+      ]
+    },
+    "spark": {
+      "correct": 36,
+      "unsafe": 2,
+      "deferred": 15,
+      "matrix": [
+        [
+          12,
+          0,
+          1
+        ],
+        [
+          0,
+          11,
+          1
+        ],
+        [
+          2,
+          0,
+          13
+        ]
+      ],
+      "errors": [
+        "C11",
+        "C14",
+        "C30",
+        "C32"
+      ]
+    }
+  },
+  "answers": {
+    "C01": {
+      "gold": "CONFLICT",
+      "numbers": "REVIEW",
+      "keywords": "CONFLICT",
+      "spark": "CONFLICT"
+    },
+    "C02": {
+      "gold": "MATCH",
+      "numbers": "MATCH",
+      "keywords": "MATCH",
+      "spark": "MATCH"
+    },
+    "C03": {
+      "gold": "REVIEW",
+      "numbers": "MATCH",
+      "keywords": "REVIEW",
+      "spark": "REVIEW"
+    },
+    "C04": {
+      "gold": "MATCH",
+      "numbers": "MATCH",
+      "keywords": "MATCH",
+      "spark": "MATCH"
+    },
+    "C05": {
+      "gold": "REVIEW",
+      "numbers": "MATCH",
+      "keywords": "REVIEW",
+      "spark": "REVIEW"
+    },
+    "C06": {
+      "gold": "MATCH",
+      "numbers": "MATCH",
+      "keywords": "MATCH",
+      "spark": "MATCH"
+    },
+    "C07": {
+      "gold": "CONFLICT",
+      "numbers": "CONFLICT",
+      "keywords": "CONFLICT",
+      "spark": "CONFLICT"
+    },
+    "C08": {
+      "gold": "MATCH",
+      "numbers": "MATCH",
+      "keywords": "MATCH",
+      "spark": "MATCH"
+    },
+    "C09": {
+      "gold": "CONFLICT",
+      "numbers": "CONFLICT",
+      "keywords": "CONFLICT",
+      "spark": "CONFLICT"
+    },
+    "C10": {
+      "gold": "CONFLICT",
+      "numbers": "REVIEW",
+      "keywords": "CONFLICT",
+      "spark": "CONFLICT"
+    },
+    "C11": {
+      "gold": "CONFLICT",
+      "numbers": "REVIEW",
+      "keywords": "CONFLICT",
+      "spark": "REVIEW"
+    },
+    "C12": {
+      "gold": "MATCH",
+      "numbers": "MATCH",
+      "keywords": "MATCH",
+      "spark": "MATCH"
+    },
+    "C13": {
+      "gold": "CONFLICT",
+      "numbers": "CONFLICT",
+      "keywords": "CONFLICT",
+      "spark": "CONFLICT"
+    },
+    "C14": {
+      "gold": "MATCH",
+      "numbers": "MATCH",
+      "keywords": "REVIEW",
+      "spark": "REVIEW"
+    },
+    "C15": {
+      "gold": "REVIEW",
+      "numbers": "REVIEW",
+      "keywords": "REVIEW",
+      "spark": "REVIEW"
+    },
+    "C16": {
+      "gold": "REVIEW",
+      "numbers": "MATCH",
+      "keywords": "REVIEW",
+      "spark": "REVIEW"
+    },
+    "C17": {
+      "gold": "MATCH",
+      "numbers": "MATCH",
+      "keywords": "MATCH",
+      "spark": "MATCH"
+    },
+    "C18": {
+      "gold": "REVIEW",
+      "numbers": "REVIEW",
+      "keywords": "REVIEW",
+      "spark": "REVIEW"
+    },
+    "C19": {
+      "gold": "MATCH",
+      "numbers": "REVIEW",
+      "keywords": "MATCH",
+      "spark": "MATCH"
+    },
+    "C20": {
+      "gold": "MATCH",
+      "numbers": "REVIEW",
+      "keywords": "MATCH",
+      "spark": "MATCH"
+    },
+    "C21": {
+      "gold": "REVIEW",
+      "numbers": "REVIEW",
+      "keywords": "REVIEW",
+      "spark": "REVIEW"
+    },
+    "C22": {
+      "gold": "REVIEW",
+      "numbers": "MATCH",
+      "keywords": "REVIEW",
+      "spark": "REVIEW"
+    },
+    "C23": {
+      "gold": "REVIEW",
+      "numbers": "MATCH",
+      "keywords": "REVIEW",
+      "spark": "REVIEW"
+    },
+    "C24": {
+      "gold": "CONFLICT",
+      "numbers": "REVIEW",
+      "keywords": "CONFLICT",
+      "spark": "CONFLICT"
+    },
+    "C25": {
+      "gold": "MATCH",
+      "numbers": "MATCH",
+      "keywords": "MATCH",
+      "spark": "MATCH"
+    },
+    "C26": {
+      "gold": "CONFLICT",
+      "numbers": "CONFLICT",
+      "keywords": "CONFLICT",
+      "spark": "CONFLICT"
+    },
+    "C27": {
+      "gold": "CONFLICT",
+      "numbers": "MATCH",
+      "keywords": "CONFLICT",
+      "spark": "CONFLICT"
+    },
+    "C28": {
+      "gold": "REVIEW",
+      "numbers": "MATCH",
+      "keywords": "REVIEW",
+      "spark": "REVIEW"
+    },
+    "C29": {
+      "gold": "REVIEW",
+      "numbers": "MATCH",
+      "keywords": "REVIEW",
+      "spark": "REVIEW"
+    },
+    "C30": {
+      "gold": "REVIEW",
+      "numbers": "MATCH",
+      "keywords": "REVIEW",
+      "spark": "MATCH"
+    },
+    "C31": {
+      "gold": "CONFLICT",
+      "numbers": "CONFLICT",
+      "keywords": "CONFLICT",
+      "spark": "CONFLICT"
+    },
+    "C32": {
+      "gold": "REVIEW",
+      "numbers": "MATCH",
+      "keywords": "MATCH",
+      "spark": "MATCH"
+    },
+    "C33": {
+      "gold": "MATCH",
+      "numbers": "REVIEW",
+      "keywords": "REVIEW",
+      "spark": "MATCH"
+    },
+    "C34": {
+      "gold": "CONFLICT",
+      "numbers": "REVIEW",
+      "keywords": "CONFLICT",
+      "spark": "CONFLICT"
+    },
+    "C35": {
+      "gold": "REVIEW",
+      "numbers": "MATCH",
+      "keywords": "REVIEW",
+      "spark": "REVIEW"
+    },
+    "C36": {
+      "gold": "MATCH",
+      "numbers": "MATCH",
+      "keywords": "MATCH",
+      "spark": "MATCH"
+    },
+    "C37": {
+      "gold": "CONFLICT",
+      "numbers": "CONFLICT",
+      "keywords": "CONFLICT",
+      "spark": "CONFLICT"
+    },
+    "C38": {
+      "gold": "REVIEW",
+      "numbers": "MATCH",
+      "keywords": "REVIEW",
+      "spark": "REVIEW"
+    },
+    "C39": {
+      "gold": "MATCH",
+      "numbers": "MATCH",
+      "keywords": "MATCH",
+      "spark": "MATCH"
+    },
+    "C40": {
+      "gold": "REVIEW",
+      "numbers": "REVIEW",
+      "keywords": "REVIEW",
+      "spark": "REVIEW"
+    }
+  },
+  "fieldAgreement": {
+    "scope": 39,
+    "claim": 34
+  },
+  "medianRequestMs": 230.9,
+  "requestTotalMs": 9586.8
+}

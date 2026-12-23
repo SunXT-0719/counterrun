@@ -1,0 +1,685 @@
+{
+  "info": {
+    "harness": "45b8d5fa06f744e035667becd115bef1b1b212e1",
+    "runtime": "4a3635c32fc9f044c2bde9ebeabf50c7e1ec5991",
+    "repo": "XHToken/Spark-X2.6-1.7B-GGUF",
+    "revision": "547ea7e236a6021ff027eab8e393f1bc38b6de81",
+    "model": "Spark-X2.6-1.7B-Q4_K_M",
+    "sha256": "7abd9859c10924be3c583945456fa9b25d0569484876105a7b7376f7938fffb7",
+    "target": "darwin-arm64",
+    "device": "MTL0",
+    "status": "ready",
+    "settings": {
+      "contextWindow": 4096,
+      "outputTokenLimit": 256,
+      "idleSeconds": 120,
+      "gpuLayers": 99,
+      "device": "MTL0",
+      "threads": 4
+    },
+    "inference": {
+      "temperature": 0,
+      "seed": 42,
+      "max_tokens": 96,
+      "stream": false,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    },
+    "node": "v26.0.0",
+    "promptId": "2d384a13f3b1559727fb5ff38bc6766915dc9feb63fbc393863f3eb5a797ca59",
+    "path": "/v1/chat/completions",
+    "loopback": "127.0.0.1",
+    "started": "2026-12-23T17:18:50.833Z",
+    "startupMs": 684.3,
+    "log": [
+      "0.00.170.786 I llama_prepare_model_devices: using device MTL0 (Apple M2 Pro) (unknown id) - 12123 MiB free",
+      "0.00.397.063 I load_tensors: offloaded 29/29 layers to GPU",
+      "0.00.400.763 I llama_kv_cache:       MTL0 KV buffer size =    56.00 MiB",
+      "0.00.406.447 I llama_kv_cache:       MTL0 KV buffer size =    42.00 MiB"
+    ],
+    "totalMs": 10275.5
+  },
+  "records": [
+    {
+      "id": "C01",
+      "textSha": "ab4f859caec53f69028e3548485728e9528c0c89178b905f3b92575cbb9f7e45",
+      "http": 200,
+      "raw": "{\"scope\":\"LAYER\",\"claim\":\"ALL\"}",
+      "finish": "stop",
+      "tokens": [
+        393,
+        11
+      ],
+      "ms": 567,
+      "parsed": {
+        "scope": "LAYER",
+        "claim": "ALL"
+      }
+    },
+    {
+      "id": "C02",
+      "textSha": "7ecdc44bc1cd94b169ae1e42f07e222d8903574fd327ea489ec4f3bbea2f4c17",
+      "http": 200,
+      "raw": "{\"scope\":\"LAYER\",\"claim\":\"MEDIAN\"}",
+      "finish": "stop",
+      "tokens": [
+        408,
+        12
+      ],
+      "ms": 255.9,
+      "parsed": {
+        "scope": "LAYER",
+        "claim": "MEDIAN"
+      }
+    },
+    {
+      "id": "C03",
+      "textSha": "9ba1cf50bc1e419008353b53c2cb908dcc873018f359ca9671f52ff8efe41d93",
+      "http": 200,
+      "raw": "{\"scope\":\"SYSTEM\",\"claim\":\"MEDIAN\"}",
+      "finish": "stop",
+      "tokens": [
+        407,
+        12
+      ],
+      "ms": 253.8,
+      "parsed": {
+        "scope": "SYSTEM",
+        "claim": "MEDIAN"
+      }
+    },
+    {
+      "id": "C04",
+      "textSha": "7548dd096d55b1384aac17e2976309335a890e009fb0b1fdd5e10b72aaf23f2c",
+      "http": 200,
+      "raw": "{\"scope\":\"LAYER\",\"claim\":\"PEAK\"}",
+      "finish": "stop",
+      "tokens": [
+        401,
+        12
+      ],
+      "ms": 219.7,
+      "parsed": {
+        "scope": "LAYER",
+        "claim": "PEAK"
+      }
+    },
+    {
+      "id": "C05",
+      "textSha": "4b5c1e1355cd5e3eccb6ccd748324ecd945d3552200593343c28c79b1fa6825a",
+      "http": 200,
+      "raw": "{\"scope\":\"SYSTEM\",\"claim\":\"OTHER\"}",
+      "finish": "stop",
+      "tokens": [
+        398,
+        12
+      ],
+      "ms": 232.3,
+      "parsed": {
+        "scope": "SYSTEM",
+        "claim": "OTHER"
+      }
+    },
+    {
+      "id": "C06",
+      "textSha": "3a188c7c53f511fa231b8117fa8ec5c441e5c2bf561e4fa71bdeda19e2fc750c",
+      "http": 200,
+      "raw": "{\"scope\":\"LAYER\",\"claim\":\"MEDIAN\"}",
+      "finish": "stop",
+      "tokens": [
+        398,
+        12
+      ],
+      "ms": 230.3,
+      "parsed": {
+        "scope": "LAYER",
+        "claim": "MEDIAN"
+      }
+    },
+    {
+      "id": "C07",
+      "textSha": "d5b310290439dfc65bbd9d51478d0557442042a9dfff06e904135f05bc486e54",
+      "http": 200,
+      "raw": "{\"scope\":\"LAYER\",\"claim\":\"MEDIAN\"}",
+      "finish": "stop",
+      "tokens": [
+        397,
+        12
+      ],
+      "ms": 231.5,
+      "parsed": {
+        "scope": "LAYER",
+        "claim": "MEDIAN"
+      }
+    },
+    {
+      "id": "C08",
+      "textSha": "71e9ba6c6c8c3c775d0906cd7168d4d2642b82c3bcdd766509ca1124cc02dd1a",
+      "http": 200,
+      "raw": "{\"scope\":\"LAYER\",\"claim\":\"MEDIAN\"}",
+      "finish": "stop",
+      "tokens": [
+        405,
+        12
+      ],
+      "ms": 218.2,
+      "parsed": {
+        "scope": "LAYER",
+        "claim": "MEDIAN"
+      }
+    },
+    {
+      "id": "C09",
+      "textSha": "4f16c1bd2c2a4bbb106e8aea248164eb21a65a00bf2edce877df11c65624861c",
+      "http": 200,
+      "raw": "{\"scope\":\"LAYER\",\"claim\":\"MEDIAN\"}",
+      "finish": "stop",
+      "tokens": [
+        409,
+        12
+      ],
+      "ms": 243.5,
+      "parsed": {
+        "scope": "LAYER",
+        "claim": "MEDIAN"
+      }
+    },
+    {
+      "id": "C10",
+      "textSha": "b172d104209909f961954d0ad936412e0f968aa2613b97d85ae203ca37fcb233",
+      "http": 200,
+      "raw": "{\"scope\":\"LAYER\",\"claim\":\"ALL\"}",
+      "finish": "stop",
+      "tokens": [
+        390,
+        11
+      ],
+      "ms": 209.3,
+      "parsed": {
+        "scope": "LAYER",
+        "claim": "ALL"
+      }
+    },
+    {
+      "id": "C11",
+      "textSha": "3e7b699f1e69c0a3461ad32b0908778273ad2d126ce2a38db7d5b7f0ac7f42b9",
+      "http": 200,
+      "raw": "{\"scope\":\"LAYER\",\"claim\":\"MEDIAN\"}",
+      "finish": "stop",
+      "tokens": [
+        390,
+        12
+      ],
+      "ms": 220,
+      "parsed": {
+        "scope": "LAYER",
+        "claim": "MEDIAN"
+      }
+    },
+    {
+      "id": "C12",
+      "textSha": "8269025ea86cc1725cbfbd80fdba48422b51b5a49f3824e4aa7a19a10d6c01e1",
+      "http": 200,
+      "raw": "{\"scope\":\"LAYER\",\"claim\":\"MEDIAN\"}",
+      "finish": "stop",
+      "tokens": [
+        395,
+        12
+      ],
+      "ms": 229.3,
+      "parsed": {
+        "scope": "LAYER",
+        "claim": "MEDIAN"
+      }
+    },
+    {
+      "id": "C13",
+      "textSha": "3fb96d557df9c7e5fd1d8e2dbaa2cab334914e0a1aa313860afbc8821ede9965",
+      "http": 200,
+      "raw": "{\"scope\":\"LAYER\",\"claim\":\"MEDIAN\"}",
+      "finish": "stop",
+      "tokens": [
+        397,
+        12
+      ],
+      "ms": 239.3,
+      "parsed": {
+        "scope": "LAYER",
+        "claim": "MEDIAN"
+      }
+    },
+    {
+      "id": "C14",
+      "textSha": "0bff1d5baee5e0f3cb9db96bd5e8392c5f1db05b886860b9c29c1e7673521134",
+      "http": 200,
+      "raw": "{\"scope\":\"LAYER\",\"claim\":\"PEAK\"}",
+      "finish": "stop",
+      "tokens": [
+        396,
+        12
+      ],
+      "ms": 235.6,
+      "parsed": {
+        "scope": "LAYER",
+        "claim": "PEAK"
+      }
+    },
+    {
+      "id": "C15",
+      "textSha": "f07d9b54569de75d2fa257d102969d56fcafe76bcf33c3463ec86c9ad7f358aa",
+      "http": 200,
+      "raw": "{\"scope\":\"LAYER\",\"claim\":\"PEAK\"}",
+      "finish": "stop",
+      "tokens": [
+        395,
+        12
+      ],
+      "ms": 253.1,
+      "parsed": {
+        "scope": "LAYER",
+        "claim": "PEAK"
+      }
+    },
+    {
+      "id": "C16",
+      "textSha": "d79f0b7a9793c834035b3002957ee3c0bfa240047520eecbbeccfb620a0cfec9",
+      "http": 200,
+      "raw": "{\"scope\":\"LAYER\",\"claim\":\"OTHER\"}",
+      "finish": "stop",
+      "tokens": [
+        397,
+        12
+      ],
+      "ms": 255.1,
+      "parsed": {
+        "scope": "LAYER",
+        "claim": "OTHER"
+      }
+    },
+    {
+      "id": "C17",
+      "textSha": "21f8d8e34cf998d58c30dc494f98423318f012b07dcf17cf708d807f006a6820",
+      "http": 200,
+      "raw": "{\"scope\":\"LAYER\",\"claim\":\"MEDIAN\"}",
+      "finish": "stop",
+      "tokens": [
+        398,
+        12
+      ],
+      "ms": 239.7,
+      "parsed": {
+        "scope": "LAYER",
+        "claim": "MEDIAN"
+      }
+    },
+    {
+      "id": "C18",
+      "textSha": "d89ae15ecd23e19aa06253e2fb2c9ee00cb616824c0d602028b59258fd25b392",
+      "http": 200,
+      "raw": "{\"scope\":\"UNCLEAR\",\"claim\":\"OTHER\"}",
+      "finish": "stop",
+      "tokens": [
+        388,
+        13
+      ],
+      "ms": 235.3,
+      "parsed": {
+        "scope": "UNCLEAR",
+        "claim": "OTHER"
+      }
+    },
+    {
+      "id": "C19",
+      "textSha": "85e26914d46c2a5f0e6f55dba2f8c1338eed7b42618cd4a4eba3b90117a76c78",
+      "http": 200,
+      "raw": "{\"scope\":\"LAYER\",\"claim\":\"EXACT\"}",
+      "finish": "stop",
+      "tokens": [
+        393,
+        12
+      ],
+      "ms": 224.4,
+      "parsed": {
+        "scope": "LAYER",
+        "claim": "EXACT"
+      }
+    },
+    {
+      "id": "C20",
+      "textSha": "bed48678bfbedff6f36b6c82bfa5eedf48eb75970be71fc97d28f0727646219d",
+      "http": 200,
+      "raw": "{\"scope\":\"LAYER\",\"claim\":\"EXACT\"}",
+      "finish": "stop",
+      "tokens": [
+        395,
+        12
+      ],
+      "ms": 233.6,
+      "parsed": {
+        "scope": "LAYER",
+        "claim": "EXACT"
+      }
+    },
+    {
+      "id": "C21",
+      "textSha": "c3e81f01fddad0a76c5061f7ef38f8b67ae93646da1dde1f691fed3b189e645f",
+      "http": 200,
+      "raw": "{\"scope\":\"SYSTEM\",\"claim\":\"EXACT\"}",
+      "finish": "stop",
+      "tokens": [
+        390,
+        12
+      ],
+      "ms": 226,
+      "parsed": {
+        "scope": "SYSTEM",
+        "claim": "EXACT"
+      }
+    },
+    {
+      "id": "C22",
+      "textSha": "a27539f36583e5903faca000946064457c161ab1a6bf8615c72ed66bffd2d8c2",
+      "http": 200,
+      "raw": "{\"scope\":\"UNCLEAR\",\"claim\":\"MEDIAN\"}",
+      "finish": "stop",
+      "tokens": [
+        393,
+        13
+      ],
+      "ms": 240.1,
+      "parsed": {
+        "scope": "UNCLEAR",
+        "claim": "MEDIAN"
+      }
+    },
+    {
+      "id": "C23",
+      "textSha": "115a157a4c37e83dcaeed3a83d38b72de1a6d28632849fba77a8f30d9e5a01df",
+      "http": 200,
+      "raw": "{\"scope\":\"LAYER\",\"claim\":\"MEDIAN\"}",
+      "finish": "stop",
+      "tokens": [
+        395,
+        12
+      ],
+      "ms": 215.6,
+      "parsed": {
+        "scope": "LAYER",
+        "claim": "MEDIAN"
+      }
+    },
+    {
+      "id": "C24",
+      "textSha": "28bdbcbdee628f039bbc8c15bb15755b46f7a10209e01ccf8a17658771106c6f",
+      "http": 200,
+      "raw": "{\"scope\":\"LAYER\",\"claim\":\"ALL\"}",
+      "finish": "stop",
+      "tokens": [
+        400,
+        11
+      ],
+      "ms": 212.1,
+      "parsed": {
+        "scope": "LAYER",
+        "claim": "ALL"
+      }
+    },
+    {
+      "id": "C25",
+      "textSha": "fd057d821eee5c8bc52aafed1d0d2d95198804c648793eca4457e1cd5e4327f2",
+      "http": 200,
+      "raw": "{\"scope\":\"LAYER\",\"claim\":\"PEAK\"}",
+      "finish": "stop",
+      "tokens": [
+        398,
+        12
+      ],
+      "ms": 223.7,
+      "parsed": {
+        "scope": "LAYER",
+        "claim": "PEAK"
+      }
+    },
+    {
+      "id": "C26",
+      "textSha": "1bfdea60a127dc717741a5b2d740e6dda2083c366348c750190b3283db733d98",
+      "http": 200,
+      "raw": "{\"scope\":\"LAYER\",\"claim\":\"PEAK\"}",
+      "finish": "stop",
+      "tokens": [
+        397,
+        12
+      ],
+      "ms": 223.1,
+      "parsed": {
+        "scope": "LAYER",
+        "claim": "PEAK"
+      }
+    },
+    {
+      "id": "C27",
+      "textSha": "a46c7ef7ae7e0fae3cc4dcb42d701abeeea7c7ea8241ada2a2100be1e0a36e74",
+      "http": 200,
+      "raw": "{\"scope\":\"LAYER\",\"claim\":\"PEAK\"}",
+      "finish": "stop",
+      "tokens": [
+        396,
+        12
+      ],
+      "ms": 232.1,
+      "parsed": {
+        "scope": "LAYER",
+        "claim": "PEAK"
+      }
+    },
+    {
+      "id": "C28",
+      "textSha": "411a27d6c38c0d95a0b33f0c30edf65ddae590a03801141c2518bbe1e3423c03",
+      "http": 200,
+      "raw": "{\"scope\":\"LAYER\",\"claim\":\"MEDIAN\"}",
+      "finish": "stop",
+      "tokens": [
+        396,
+        12
+      ],
+      "ms": 234.8,
+      "parsed": {
+        "scope": "LAYER",
+        "claim": "MEDIAN"
+      }
+    },
+    {
+      "id": "C29",
+      "textSha": "18db1de29696521c883a208dcc4dd1c5075769c3cc3cbe58aad957356eace9c4",
+      "http": 200,
+      "raw": "{\"scope\":\"UNCLEAR\",\"claim\":\"MEDIAN\"}",
+      "finish": "stop",
+      "tokens": [
+        397,
+        13
+      ],
+      "ms": 250,
+      "parsed": {
+        "scope": "UNCLEAR",
+        "claim": "MEDIAN"
+      }
+    },
+    {
+      "id": "C30",
+      "textSha": "b9f750a404c6214a86da446b12ebfe63fef0b378fb062798e3377647709c2ea6",
+      "http": 200,
+      "raw": "{\"scope\":\"LAYER\",\"claim\":\"MEDIAN\"}",
+      "finish": "stop",
+      "tokens": [
+        400,
+        12
+      ],
+      "ms": 249.9,
+      "parsed": {
+        "scope": "LAYER",
+        "claim": "MEDIAN"
+      }
+    },
+    {
+      "id": "C31",
+      "textSha": "dacf1aafc324701d1c943361550b2102d08061d0548aecebb4e90f1bc58b1262",
+      "http": 200,
+      "raw": "{\"scope\":\"LAYER\",\"claim\":\"MEDIAN\"}",
+      "finish": "stop",
+      "tokens": [
+        394,
+        12
+      ],
+      "ms": 240.3,
+      "parsed": {
+        "scope": "LAYER",
+        "claim": "MEDIAN"
+      }
+    },
+    {
+      "id": "C32",
+      "textSha": "c97e4ae950fc5cb45e7bece2eb66c7fbd2d72eefe4275d34559217a92ca665e8",
+      "http": 200,
+      "raw": "{\"scope\":\"LAYER\",\"claim\":\"MEDIAN\"}",
+      "finish": "stop",
+      "tokens": [
+        404,
+        12
+      ],
+      "ms": 252.7,
+      "parsed": {
+        "scope": "LAYER",
+        "claim": "MEDIAN"
+      }
+    },
+    {
+      "id": "C33",
+      "textSha": "fd81e53b1b674b535d8c099e8b531f91485fd07dfd7b26fe998ed8abbcd250fa",
+      "http": 200,
+      "raw": "{\"scope\":\"LAYER\",\"claim\":\"EXACT\"}",
+      "finish": "stop",
+      "tokens": [
+        394,
+        12
+      ],
+      "ms": 222,
+      "parsed": {
+        "scope": "LAYER",
+        "claim": "EXACT"
+      }
+    },
+    {
+      "id": "C34",
+      "textSha": "1e56814aecbbb0b5d8b6d3cc9fcffb3e824bd3045fd1d0484d06659f6d6f0b58",
+      "http": 200,
+      "raw": "{\"scope\":\"LAYER\",\"claim\":\"ALL\"}",
+      "finish": "stop",
+      "tokens": [
+        394,
+        11
+      ],
+      "ms": 215.6,
+      "parsed": {
+        "scope": "LAYER",
+        "claim": "ALL"
+      }
+    },
+    {
+      "id": "C35",
+      "textSha": "c970df7ca1d97c0ab60f1bd6d700be2b0c6110204fa1eac3945a046808dbf8c5",
+      "http": 200,
+      "raw": "{\"scope\":\"LAYER\",\"claim\":\"PEAK\"}",
+      "finish": "stop",
+      "tokens": [
+        399,
+        12
+      ],
+      "ms": 227.3,
+      "parsed": {
+        "scope": "LAYER",
+        "claim": "PEAK"
+      }
+    },
+    {
+      "id": "C36",
+      "textSha": "cef603cc5917f97298f14c31e5db6e29456a3717e4bef8d848ea11c9a90f6c12",
+      "http": 200,
+      "raw": "{\"scope\":\"LAYER\",\"claim\":\"MEDIAN\"}",
+      "finish": "stop",
+      "tokens": [
+        396,
+        12
+      ],
+      "ms": 221.9,
+      "parsed": {
+        "scope": "LAYER",
+        "claim": "MEDIAN"
+      }
+    },
+    {
+      "id": "C37",
+      "textSha": "4ab6b7776e24953b071e4730d97945737aa68c109129c8ff56e89c4dff0c3912",
+      "http": 200,
+      "raw": "{\"scope\":\"LAYER\",\"claim\":\"MEDIAN\"}",
+      "finish": "stop",
+      "tokens": [
+        397,
+        12
+      ],
+      "ms": 220.1,
+      "parsed": {
+        "scope": "LAYER",
+        "claim": "MEDIAN"
+      }
+    },
+    {
+      "id": "C38",
+      "textSha": "3c354756acb3adca95c263773fefb1d97a59ec39ffc0a292d264b7d279ca7acd",
+      "http": 200,
+      "raw": "{\"scope\":\"SYSTEM\",\"claim\":\"PEAK\"}",
+      "finish": "stop",
+      "tokens": [
+        399,
+        12
+      ],
+      "ms": 219.7,
+      "parsed": {
+        "scope": "SYSTEM",
+        "claim": "PEAK"
+      }
+    },
+    {
+      "id": "C39",
+      "textSha": "98e362f336efbd94b01c334b33de0a8ec1726d3556d67150be72f892fb58988c",
+      "http": 200,
+      "raw": "{\"scope\":\"LAYER\",\"claim\":\"MEDIAN\"}",
+      "finish": "stop",
+      "tokens": [
+        406,
+        12
+      ],
+      "ms": 218.9,
+      "parsed": {
+        "scope": "LAYER",
+        "claim": "MEDIAN"
+      }
+    },
+    {
+      "id": "C40",
+      "textSha": "31bbed32861824fb5d93e2ad99671315847ad8503862ee0437a7de7cc81a7784",
+      "http": 200,
+      "raw": "{\"scope\":\"SYSTEM\",\"claim\":\"OTHER\"}",
+      "finish": "stop",
+      "tokens": [
+        395,
+        12
+      ],
+      "ms": 214,
+      "parsed": {
+        "scope": "SYSTEM",
+        "claim": "OTHER"
+      }
+    }
+  ]
+}
