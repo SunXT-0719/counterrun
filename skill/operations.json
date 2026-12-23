@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "script": "judge.py",
+  "operations": {
+    "review": {
+      "description": "Compare a bilingual sentence with the selected paired microbenchmark. Return a per-claim audit and a CSV review queue.",
+      "function": "review",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "trials": {
+            "type": "string",
+            "const": "trials.jsonl"
+          },
+          "sentences": {
+            "type": "string",
+            "const": "claims.json"
+          },
+          "interpretations": {
+            "type": "string",
+            "const": "spark.json"
+          },
+          "queue": {
+            "type": "string",
+            "const": "review.csv"
+          },
+          "report": {
+            "type": "string",
+            "const": "review.json"
+          }
+        },
+        "required": [
+          "trials",
+          "sentences",
+          "interpretations",
+          "queue",
+          "report"
+        ],
+        "additionalProperties": false
+      },
+      "reads": [
+        "trials",
+        "sentences",
+        "interpretations"
+      ],
+      "writes": [
+        "queue",
+        "report"
+      ],
+      "args": [
+        {
+          "parameter": "trials",
+          "read": "text"
+        },
+        {
+          "parameter": "sentences",
+          "read": "json"
+        },
+        {
+          "parameter": "interpretations",
+          "read": "json"
+        },
+        {
+          "parameter": "queue",
+          "read": "inline"
+        }
+      ],
+      "result_file": "report",
+      "summary_fields": [
+        "counts",
+        "pairs",
+        "sentences"
+      ]
+    }
+  }
+}
