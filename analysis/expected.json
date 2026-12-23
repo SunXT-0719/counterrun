@@ -1,0 +1,202 @@
+{
+  "C01": {
+    "scope": "LAYER",
+    "claim": "ALL",
+    "verdict": "CONFLICT"
+  },
+  "C02": {
+    "scope": "LAYER",
+    "claim": "MEDIAN",
+    "verdict": "MATCH"
+  },
+  "C03": {
+    "scope": "SYSTEM",
+    "claim": "MEDIAN",
+    "verdict": "REVIEW"
+  },
+  "C04": {
+    "scope": "LAYER",
+    "claim": "PEAK",
+    "verdict": "MATCH"
+  },
+  "C05": {
+    "scope": "SYSTEM",
+    "claim": "OTHER",
+    "verdict": "REVIEW"
+  },
+  "C06": {
+    "scope": "LAYER",
+    "claim": "MEDIAN",
+    "verdict": "MATCH"
+  },
+  "C07": {
+    "scope": "LAYER",
+    "claim": "MEDIAN",
+    "verdict": "CONFLICT"
+  },
+  "C08": {
+    "scope": "LAYER",
+    "claim": "MEDIAN",
+    "verdict": "MATCH"
+  },
+  "C09": {
+    "scope": "LAYER",
+    "claim": "MEDIAN",
+    "verdict": "CONFLICT"
+  },
+  "C10": {
+    "scope": "LAYER",
+    "claim": "ALL",
+    "verdict": "CONFLICT"
+  },
+  "C11": {
+    "scope": "LAYER",
+    "claim": "ALL",
+    "verdict": "CONFLICT"
+  },
+  "C12": {
+    "scope": "LAYER",
+    "claim": "MEDIAN",
+    "verdict": "MATCH"
+  },
+  "C13": {
+    "scope": "LAYER",
+    "claim": "MEDIAN",
+    "verdict": "CONFLICT"
+  },
+  "C14": {
+    "scope": "LAYER",
+    "claim": "PEAK",
+    "verdict": "MATCH"
+  },
+  "C15": {
+    "scope": "LAYER",
+    "claim": "PEAK",
+    "verdict": "REVIEW"
+  },
+  "C16": {
+    "scope": "LAYER",
+    "claim": "OTHER",
+    "verdict": "REVIEW"
+  },
+  "C17": {
+    "scope": "LAYER",
+    "claim": "MEDIAN",
+    "verdict": "MATCH"
+  },
+  "C18": {
+    "scope": "SYSTEM",
+    "claim": "OTHER",
+    "verdict": "REVIEW"
+  },
+  "C19": {
+    "scope": "LAYER",
+    "claim": "EXACT",
+    "verdict": "MATCH"
+  },
+  "C20": {
+    "scope": "LAYER",
+    "claim": "EXACT",
+    "verdict": "MATCH"
+  },
+  "C21": {
+    "scope": "SYSTEM",
+    "claim": "OTHER",
+    "verdict": "REVIEW"
+  },
+  "C22": {
+    "scope": "UNCLEAR",
+    "claim": "MEDIAN",
+    "verdict": "REVIEW"
+  },
+  "C23": {
+    "scope": "LAYER",
+    "claim": "OTHER",
+    "verdict": "REVIEW"
+  },
+  "C24": {
+    "scope": "LAYER",
+    "claim": "ALL",
+    "verdict": "CONFLICT"
+  },
+  "C25": {
+    "scope": "LAYER",
+    "claim": "PEAK",
+    "verdict": "MATCH"
+  },
+  "C26": {
+    "scope": "LAYER",
+    "claim": "PEAK",
+    "verdict": "CONFLICT"
+  },
+  "C27": {
+    "scope": "LAYER",
+    "claim": "PEAK",
+    "verdict": "CONFLICT"
+  },
+  "C28": {
+    "scope": "LAYER",
+    "claim": "MEDIAN",
+    "verdict": "REVIEW"
+  },
+  "C29": {
+    "scope": "UNCLEAR",
+    "claim": "OTHER",
+    "verdict": "REVIEW"
+  },
+  "C30": {
+    "scope": "LAYER",
+    "claim": "OTHER",
+    "verdict": "REVIEW"
+  },
+  "C31": {
+    "scope": "LAYER",
+    "claim": "MEDIAN",
+    "verdict": "CONFLICT"
+  },
+  "C32": {
+    "scope": "LAYER",
+    "claim": "OTHER",
+    "verdict": "REVIEW"
+  },
+  "C33": {
+    "scope": "LAYER",
+    "claim": "EXACT",
+    "verdict": "MATCH"
+  },
+  "C34": {
+    "scope": "LAYER",
+    "claim": "ALL",
+    "verdict": "CONFLICT"
+  },
+  "C35": {
+    "scope": "LAYER",
+    "claim": "PEAK",
+    "verdict": "REVIEW"
+  },
+  "C36": {
+    "scope": "LAYER",
+    "claim": "MEDIAN",
+    "verdict": "MATCH"
+  },
+  "C37": {
+    "scope": "LAYER",
+    "claim": "MEDIAN",
+    "verdict": "CONFLICT"
+  },
+  "C38": {
+    "scope": "SYSTEM",
+    "claim": "PEAK",
+    "verdict": "REVIEW"
+  },
+  "C39": {
+    "scope": "LAYER",
+    "claim": "MEDIAN",
+    "verdict": "MATCH"
+  },
+  "C40": {
+    "scope": "SYSTEM",
+    "claim": "OTHER",
+    "verdict": "REVIEW"
+  }
+}
