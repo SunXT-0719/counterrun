@@ -2,7 +2,7 @@
 
 **The median fell 14.70%. Did the new path win every time?** In one measured shape, the answer is no. Seed 606, repetition 8 took **113.022792 → 117.185875 ms**. Five other pairs also got slower. A defensible sentence for a reviewer would say “The median fell from 113.15 to 96.52 ms, with 30 wins in 36 pairs.”
 
-[Download the offline desk](https://raw.githubusercontent.com/SunXT-0719/counterrun/main/docs/index.html) · [Open the CSV](proof/demo/review.csv) · [Reproduce the run](GETTING_STARTED.md) · [检查步骤](WALKTHROUGH.md)
+[Open the interactive desk](https://sunxt-0719.github.io/counterrun/) · [Save offline](https://raw.githubusercontent.com/SunXT-0719/counterrun/main/docs/index.html) · [Read the CSV](proof/demo/review.csv) · [Reproduce](GETTING_STARTED.md) · [检查步骤](WALKTHROUGH.md)
 
 ![Review desk with 36 paired runs, including six slower trials](screenshots/05-desk.png)
 
